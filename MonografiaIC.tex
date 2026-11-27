@@ -1,0 +1,241 @@
+% Versão Setembro/2014
+% Autor: Mauricio F. L Pereira
+% e-mail: mauricio@ic.ufmt.br
+% 
+% Este modelo utiliza como base a classe abntex2
+
+%% Modelo de monografia do Instituto de Computação
+%% Abaixo são exemplos para cada tipo de trabalho 
+%  Deixe apenas um dos \documentclass[]{} ativos, de acordo 
+% com a fase (PTCC ou TCC ) e categoria (Graduação ou Especialização) 
+% do seu trabalho de conclusão.
+% Neste exemplo está ativado o exemplo de TCC de Graduação do curso de 
+% Ciência da Computação
+
+%% PTCC (Especializacao, Eng Web)
+% \documentclass[EspecializacaoPTCC,EngWeb]{icufmt}
+
+%% TCC (Especializacao, Eng Web)
+%\documentclass[EspecializacaoTCC,EngWeb]{icufmt}
+
+%% PTCC  (Especializacao, Banco de Dados)
+% \documentclass[EspecializacaoPTCC,BD]{icufmt}
+
+%% TCC  (Especializacao, Banco de Dados)
+% \documentclass[EspecializacaoTCC,BD]{icufmt}
+
+%% PTCC ( Graduacao Ciencia da Computação)
+%\textbf{}\documentclass[PTCC]{icufmt}
+
+%% TCC ( Graduacao Ciencia da Computação)
+\documentclass[TCC]{icufmt}
+
+%% PTCC ( Graduacao Sistemas de Informacao)
+% \documentclass[PTCC, SI]{pacotes/icufmt}
+
+% Pacotes adicionais
+\usepackage{multirow}         % tabelas com múltiplas linhas
+\usepackage{adjustbox}        % ajuste de largura de tabelas
+\usepackage[table]{xcolor}    % cores em células de tabelas (\cellcolor)
+\usepackage[section]{placeins} % impede figuras/tabelas de passarem para outra seção (\FloatBarrier)
+
+% Pasta padrão para busca de imagens (\includegraphics)
+\graphicspath{{fotos/}}
+
+
+% Título do trabalho
+\titulo{UM AMBIENTE VISUAL PARA GERENCIAR
+BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
+
+% Nome do autor do trabalho
+\autor{GABRIEL BERNARDELLI ESTEVES}
+
+
+% Exemplo de orientador de orientador e co-orientador 
+% (caso não se aplique é so comentar a linha)
+\orientador[Orientador:]{Prof. Dr. Fernando Marcos Bonnemasou Moreira de Castilho}
+% 
+%\coorientador[Coorientadora:]{Profa. Dra. Maria das Dores}
+
+
+% informações para organizar o pdf gerado no trabalho
+% informações do PDF
+\makeatletter
+\hypersetup{
+	%pagebackref=true,
+	pdftitle={\@title}, 
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX com a classe IC-UFMT versao 2014},
+	% % insira aqui suas palavras chaves relacionados ao seu trabalho
+	pdfkeywords={abnt}{latex}{abntex}{abntex2}{trabalho acadêmico}, 
+	colorlinks=true,       		% false: boxed links; true: colored links
+	linkcolor=blue,          	% color of internal links
+	citecolor=blue,        		% color of links to bibliography
+	filecolor=magenta,      		% color of file links
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+\makeatother
+
+%compila o indice
+\makeindex
+
+
+%% iniciando o documento
+\begin{document}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% % % % % % %
+%
+%	ELEMENTOS PRÉ-TEXTUAIS
+%
+% % % % % % %
+
+% folha de aprovação
+\begin{folhadeaprovacao}	
+	\begin{center}
+		{\ABNTEXchapterfont\large\imprimirautor}		
+		\vspace*{\fill}\vspace*{\fill}
+		\begin{center}
+			\ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+		\end{center}
+		\vspace*{\fill}
+		
+		\hspace{.45\textwidth}
+		\begin{minipage}{.5\textwidth}
+			\imprimirpreambulo
+		\end{minipage}%
+		\vspace*{\fill}
+	\end{center}
+	
+	\begin{center}
+		Trabalho aprovado.\vspace{1cm}\par
+		 Cuiabá-MT, \hspace{2cm} de \hspace{5cm} de
+	\end{center}
+%	
+%	
+	\assinatura{\textbf{\imprimirorientador} \\ Orientador} 
+	\assinatura{\textbf{Professor} \\ Convidado 1}
+	\assinatura{\textbf{Professor} \\ Convidado 2}
+	%\assinatura{\textbf{Professor} \\ Convidado 3}
+	%\assinatura{\textbf{Professor} \\ Convidado 4}
+%	
+	\begin{center}
+		\vspace*{0.5cm}
+		{\large\imprimirlocal}
+		\par
+%		{\large\imprimirdata}
+		\vspace*{1cm}
+	\end{center}	
+\end{folhadeaprovacao}
+
+% dedicatória do trabalho
+% ver arquivo dedicatoria.tex para ajustar o texto que irá aparecer aqui
+\include{dedicatoria}
+
+% agradecimentos as pessoas que ajudaram no trabalho
+% ver arquivo agradecimentos.tex para ajustar o texto que irá aparecer aqui
+\include{agradecimentos}
+
+% epigrafe do trabalho
+% ver arquivo epigrafe.tex para ajustar o texto que irá aprecer aqui
+%\include{epigrafe}
+
+% incluíndo o resumo do trabalho (em portugues)
+% ver arquivo resumo.tex para ajustar o texto que irá aparecer aqui
+\include{resumo}
+
+% incluíndo o resumo do trabalho (em inglês)
+% ver arquivo abstract.tex para ajustar o texto que irá aparecer aqui
+% não necessário em trabalho de conclusão para curso de graduação
+%\include{abstract}
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de figuras
+% ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+
+% ---
+% inserir lista de tabelas (descomente caso adicione tabelas no trabalho)
+% ---
+%\pdfbookmark[0]{\listtablename}{lot}
+%\listoftables*
+%\cleardoublepage
+
+
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+\begin{siglas}
+	\item[CRM] \textit{Customer Relationship Management} (Gestão de Relacionamento com o Cliente)
+	\item[GB] Gestão de Benefícios
+	\item[IC] Instituto de Computação
+	\item[RDB] Rede de Dependência de Benefícios (\textit{Benefit Dependency Network})
+	\item[ROI] \textit{Return on Investment} (Retorno sobre o Investimento)
+	\item[TI] Tecnologia da Informação
+	\item[UFMT] Universidade Federal de Mato Grosso
+\end{siglas}
+% ---
+
+
+% ---
+% inserir lista de símbolos (descomente se necessário)
+% ---
+%\begin{simbolos}
+%	\item[$ \Gamma $] Letra grega Gama
+%\end{simbolos}
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+% Inclusão dos capítulos (em arquivos .tex separados)
+\include{introducao}
+\include{fundamentacao}
+\include{metodologia}
+
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+\bibliography{refs}
+
+
+% ----------------------------------------------------------
+% Apêndices (descomente se necessário)
+% ----------------------------------------------------------
+%\begin{apendicesenv}
+%	\include{apendice1}
+%\end{apendicesenv}
+
+% ----------------------------------------------------------
+% Anexos (descomente se necessário)
+% ----------------------------------------------------------
+%\begin{anexosenv}
+%	\chapter{Título do Anexo}
+%\end{anexosenv}
+
+
+\end{document}
+

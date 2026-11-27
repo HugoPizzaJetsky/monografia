@@ -1,0 +1,162 @@
+\chapter{Metodologia}
+
+Este capítulo detalha a arquitetura e o desenvolvimento da solução proposta para o problema investigado durante a pesquisa.
+
+\section{Solução proposta}
+
+O desenvolvimento desta aplicação buscou reunir, em um único ambiente digital, as capacidades da Rede de Dependência 
+de Benefícios proposta por \citeonline{ward1996evaluation} e as várias ferramentas de suporte que são necessárias
+para detalhar e especificar os seus elementos. 
+
+Para isso, desenvolveu-se uma aplicação \textit{web} dividida em: \textit{front-end}, sendo executado no navegador
+e possibilitando que o usuário modele a rede e \textit{back-end}, executado no servidor, cuidando da lógica do programa
+que foi desenvolvido.
+
+\subsection{Ambiente de desenvolvimento}
+
+O sistema foi projetado para ser executado localmente na máquina do usuário, facilitando sua distribuição e testes de
+aplicação.
+
+A linguagem base utilizada no servidor foi Python\footnote{https://www.python.org/} em conjunto com o \textit{framework} 
+\textit{web} FastAPI\footnote{https://fastapi.tiangolo.com/} responsável pelo roteamento das requisições HTTP e pela disponibilização
+da API REST. Sua escolha foi motivada pelo suporte a funções assíncronas, validação automática de dados através do 
+Pydantic\footnote{https://pydantic.dev/} e pela integração nativa com o motor de \textit{templates} 
+Jinja2\footnote{https://jinja.palletsprojects.com}.
+
+Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/}. Como o SQLite armazena os 
+dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um protótipo funcional.
+Já a interface do usuário foi feita puramente com HTML5\footnote{https://html.spec.whatwg.org/}, 
+CSS3\footnote{https://www.w3.org/Style/CSS/} e JavaScript\footnote{https://tc39.es/ecma262/}, dispensando \textit{frameworks} externos.
+
+A fim de facilitar o uso da ferramenta, a aplicação \textit{web} foi empacotada como um programa instalável para o sistema 
+operacional Windows através da biblioteca Python pywebview\footnote{https://pywebview.flowrl.com/}, encapsulando o motor de 
+renderização \textit{web} em uma janela de \textit{desktop} nativa, depois foi usada a ferramenta 
+PyInstaller\footnote{https://pyinstaller.org/en/stable/} para compilar a aplicação e suas dependências
+em um executável portátil e por fim, utilizou-se o \textit{software} Inno Setup\footnote{https://jrsoftware.org/inno-setup}
+para gerar o pacote instalador.
+
+\subsection{Arquitetura do sistema}
+
+A arquitetura do sistema adota o modelo cliente-servidor estruturado de forma monolítica híbrida por reunir toda a 
+lógica de negócio em um único servidor e renderizar as páginas HTML anteriormente nele, via \textit{Server Side Rendering} (SSR)
+com Jinja2 e posteriormente enviando para o navegador, onde a API REST trocará dados em JSON com o navegador nas interações
+posteriores através de chamadas assíncronas.
+
+A arquitetura divide-se em três camadas lógicas: 
+
+\begin{enumerate}
+    \item Camada de Apresentação: carrega a estrutura HTML inicial renderizada pelo Jinja2, gerencia o 
+    \textit{Document Object Model} (DOM) através de JavaScript para controlar os modais e faz chamadas assíncronas 
+    via Fetch API e calcula o posicionamento de nós e setas;
+    \item Camada de Aplicação: executa sobre o servidor ASGI Uvicorn\footnote{https://uvicorn.dev/}, processa as regras de negócio,
+    executa validações de dados e verifica restrições de ligação antes de os dados irem para o banco de dados;
+    \item Camada de Persistência: garante a integridade e armazenamento dos diagramas em um arquivo local.
+\end{enumerate}
+
+\subsection{Funcionalidades}
+
+Com o objetivo de cobrir todas as necessidades da Rede de Dependência de Benefícios clássica, a literatura permitiu
+mapear os seguintes recursos para o protótipo:
+
+\begin{itemize}
+    \item Gerenciamento de projetos e nós: criar, atualizar, ler e deletar redes e nós da rede;
+    \item Divisão dos nós: a rede divide os nós por domínio;
+    \item Validação da rede: a rede permite apenas ligações corretas definidas na literatura;
+    \item Importar e exportar: a rede permite exportar e importar redes em formato JSON.
+\end{itemize}
+
+\subsection{Limites da solução}
+
+Por ser um protótipo funcional, este \textit{software} não exige autenticação do usuário, opera em um ambiente local para 
+uso individual e não permite o trabalho colaborativo concorrente. Além disso, o desenho das ligações entre os nós também é simples, 
+feito através do roteamento estático, podendo gerar dificuldades na leitura de redes muito grandes.
+
+\section{O desenho da aplicação}
+
+A interface gráfica com o usuário (\textit{Graphical User Interface} -- GUI) foi feita para ser parecida com a
+Rede de Dependência de Benefícios. A navegação divide-se em duas telas principais: o catálogo geral de redes e o espaço de 
+modelagem visual da rede.
+
+O aplicativo começa no catálogo geral, como mostrado na Figura~\ref{fig:tela 1}. Esta tela serve como um painel de controle
+que permite que o usuário veja todos os diagramas que ele criou e armazenou no banco de dados local. A tela permite criar
+uma nova rede em branco ou acessar uma já criada e permite abrir um menu flutuante para excluir ou duplicar a rede.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Tela inicial do catálogo geral de redes.}
+    \label{fig:tela 1}
+    \includegraphics[width=0.95\textwidth]{tela 1 f11 a.png}    
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+Ao criar ou selecionar uma nova rede, o usuário é direcionado para a interface do editor, ilustrada 
+na Figura~\ref{fig:tela 2 vazia}. A organização visual separa os cinco domínios fundamentais da metodologia
+de \citeonline{ward1996evaluation}. As colunas são 
+identificadas por cabeçalhos respectivamente da esquerda para a direita como: Facilitadores de TI, Facilitadores de Mudanças, 
+Mudanças Organizacionais, Benefícios e Objetivos de Investimento. Na barra superior, estão os botões para inclusão
+de novos nós, estabelecimento de conexões entre eles, exclusão, importação e exportação em JSON, além do botão de retorno 
+à página inicial.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Interface do editor de redes em branco.}
+    \label{fig:tela 2 vazia}
+    \includegraphics[width=0.95\textwidth]{tela 2 f11 a.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+A Figura~\ref{fig:tela 2 preenchida} exibe o editor da aplicação preenchido por um modelo de RDB instanciado.
+Cada nó cadastrado é colocado dentro da coluna correspondente ao seu domínio conceitual, exibindo seu nome, enquanto
+as ligações causais são representadas por setas direcionais sobrepostas em uma camada vetorial 
+SVG (\textit{Scalable Vector Graphics}).
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Interface do editor com uma Rede de Dependência de Benefícios instanciada.}
+    \label{fig:tela 2 preenchida}
+    \includegraphics[width=0.95\textwidth]{tela 2 f11 a p.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+As setas direcionais que expressam a dependência entre os nós são desenhadas dinamicamente na camada SVG: um \textit{script} 
+JavaScript captura em tempo real as coordenadas espaciais relativas de cada cartão na janela de visualização 
+por meio de uma função nativa que calcula o ponto médio da borda direita do nó de origem, o conectando à
+borda esquerda do nó de destino, ou as bordas superior e inferior quando os dois pertencem ao mesmo domínio.
+
+Para garantir que a manipulação de cada nó não sobrecarregue a visualização gráfica, a edição deles é feita clicando em um nó
+e uma janela flutuante é acionada e permite definir seus metadados. A Figura~\ref{fig:tela 2.1} mostra a janela flutuante de 
+edição do nó, permitindo definir as informações específicas do seu domínio. 
+Procedimento similar é usado para o estabelecimento de ligações entre cartões, em que o usuário seleciona sequencialmente o
+nó de origem e o de destino para o sistema validar se aquela ligação é possível.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Janela modal para cadastro e edição de metadados de um nó.}
+    \label{fig:tela 2.1}
+    \includegraphics[width=0.95\textwidth]{tela 2.1 f11 a.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\section{Recursos e regras da rede}
+
+Foi implementado o recurso de exportação e importação da rede em formato JSON. Para exportar, o \textit{back-end} agrupa a lista
+de nós
+e ligações de uma rede especificada em um arquivo JSON. Para importar uma rede, esse arquivo que já foi exportado antes, é lido
+e cada nó e ligação é registrado no banco de dados atribuídos a uma nova rede que é definida com o nome padrão de ``Nova Rede''.
+
+Quando o usuário insere os nós na rede, para prevenir erros lógicos de fluxo de dependência, a aplicação segue regras de criação 
+de setas definidas no \textit{back-end} da aplicação. Através de um dicionário Python, as ligações possíveis são definidas e consultadas
+a cada ligação de nós. A lógica funciona da seguinte forma: Facilitadores de TI podem se ligar a eles mesmos, aos Facilitadores
+de Mudanças e às Mudanças Organizacionais, os Facilitadores de Mudanças podem se ligar a eles mesmos e às Mudanças Organizacionais,
+as Mudanças
+Organizacionais podem se ligar a elas mesmas e aos Benefícios, os Benefícios podem se ligar a eles mesmos e aos Objetivos de
+Investimento e os Objetivos de Investimento podem se ligar a eles mesmos apenas. Por fim, o sistema impede que um nó se 
+ligue nele mesmo ou se ligue mais de uma vez a outro mesmo nó, prevenindo conexões redundantes.

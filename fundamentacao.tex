@@ -1,0 +1,138 @@
+\chapter{Fundamentação Teórica}
+\thispagestyle{empty}
+
+\section{Rede de Dependência de Benefícios}
+
+A Rede de Dependência de Benefícios (RDB) é uma ferramenta que ajuda a construir o plano de concretização de benefícios
+\cite{peppard2007managing}. Ela permite a construção de um quadro que relaciona os objetivos de negócio e seus benefícios necessários, às mudanças
+organizacionais e mudanças de TI necessárias para gerar esses benefícios e atingir os objetivos organizacionais \cite{peppard2007managing}.
+
+A Figura~\ref{fig:bdn_crm} ilustra parte de uma RDB, para uma aplicação de Gestão da Relação com o Consumidor (CRM), 
+desenvolvida por \citeonline{peppard2007managing}
+durante o trabalho dos pesquisadores com um fabricante europeu de papel.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Exemplo de uma RDB para CRM.}
+    \label{fig:bdn_crm}
+    \includegraphics[width=\textwidth]{bdn.png}
+    \vspace{2mm}
+    \\ \small Fonte: Adaptado de Peppard, Ward e Daniel (2007).
+\end{figure}
+
+Geralmente, preenche-se a RDB da direita para a esquerda, partindo dos objetivos de investimento, depois os benefícios,
+as mudanças organizacionais, as mudanças facilitadoras e os facilitadores de TI, fazendo com que os investimentos sejam orientados
+pela procura do negócio, em vez de pela TI, que seria o caso de se preencher da esquerda para a direita \cite{ward2013deliver}. Apesar
+de ser possível preencher a rede pelos dois extremos, neste trabalho, é abordado apenas o preenchimento da direita para a esquerda, a fim de
+não extrapolar o limite de tempo de pesquisa.
+
+A ordem dos domínios é muito importante para garantir que a tecnologia apoie o investimento e se alinhe com os objetivos de negócio 
+\cite{maritz2020implementation}. As setas do diagrama representam a dependência entre os domínios e a alteração de qualquer um deles pode 
+influenciar os outros domínios, ajudando a refletir as mudanças que forem importantes para o objetivo de negócio \cite{maritz2020implementation}.
+
+\subsection{Objetivos de investimento}
+
+Os objetivos de investimento representam explicitamente o que o investimento em um projeto deseja alcançar \cite{wilson2007justifying}. 
+Podem ser definidos ao se perguntar sobre que melhorias são necessárias ou possíveis, 
+para o contexto desejado e refletem a necessidade da procura empresarial pela melhoria constante \cite{ward2013deliver}. 
+
+\subsection{Benefícios}
+
+Os benefícios são vantagens para grupos específicos, em vez de para a empresa \cite{ward2008building} que acontecem através de mudanças
+na forma de trabalhar \cite{ward1996evaluation} - as mudanças organizacionais. Quando os benefícios são concretizados, 
+permitem alcançar os objetivos de investimento \cite{maritz2020implementation}. Por isso, é importante visualizar, planejar 
+e representar muito bem a realização dos benefícios.
+
+É importante atribuir a cada benefício uma forma de o medir e um responsável por ele, isso aumenta a precisão a respeito do que se pretende
+dizer com aquele benefício e mantém o benefício sob os cuidados de alguém \cite{ward2008building}.
+
+\subsection{Mudanças organizacionais}
+
+As mudanças organizacionais se referem a modificar a forma como os trabalhores ou até mesmo à forma como a empresa se organiza 
+\cite{hadad2017benefits}. Essas mudanças são permanentes nas práticas, processos, usos da tecnologia e nas relações dentro da empresa
+\cite{jensen2023improving}. Mudanças que geralmente não podem ser realizadas até que todos os facilitadores de mudanças tenham 
+sido implementados \cite{maritz2020implementation}. Após estabelecer as mudanças organizacionais é necessário atribuir a responsabilidade
+e prazo de cada uma \cite{peppard2007managing}.
+
+\subsection{Facilitadores de mudanças}
+
+Facilitadores de mudanças são mudanças organizacionais não permanentes que servem para permitir que as mudanças organizacionais permanentes
+possam acontecer \cite{scalabrin2022benefit}. Pode envolver tarefas de desenvolver novas formas de trabalhar, novos processos,
+novas funções ou responsabilidades e criação de novas habilidades para a empresa \cite{ward2013deliver}. Também é necessário estabelecer
+prazos e responsável a cada mudança facilitadora. 
+
+\subsection{Facilitadores de TI}
+
+Facilitadores de TI são as tecnologias que passarão a fazer parte da empresa, além das considerações sobre essas tecnologias 
+\cite{maritz2020implementation}. 
+
+\section{Aplicações de Redes de Dependência de Benefícios}
+
+Para demonstrar a aplicabilidade da RDB no planejamento e gestão de investimentos de TI e a sua versatilidade frente a 
+diferentes problemas, são apresentados a seguir três estudos que aplicaram o modelo de RDB clássica: 
+um no contexto de Gestão de Relacionamento com o Cliente (CRM), outro no campo da Transformação Digital e o terceiro voltado à 
+governança de Tecnologia da Informação Paralela (\textit{Shadow IT}).
+
+\subsection{Aplicação em Gestão de Relacionamento com o Cliente (CRM)}
+
+No contexto da Gestão de Relacionamento com o Cliente, \citeonline{hadad2017benefits} aplicaram a metodologia da RDB no estudo de 
+caso da SC Fermit SA, uma pequena e média empresa romena que produz e vende artigos e serviços de mecânica geral. Por causa 
+da crise econômica de 2008, a empresa reduziu o seu departamento interno de marketing para cortar despesas, fragmentando as 
+tarefas entre funcionários de outras áreas operacionais e enfraquecendo a comunicação com o cliente. Como alguns clientes 
+ficaram e foram essenciais para a sobrevivência da empresa, os pesquisadores buscaram criar uma estratégia de CRM para 
+justificar novos investimentos e restabelecer a comunicação comercial através de uma RDB.
+
+Para identificar e dar mais atenção às variáveis mais importantes para a empresa, os autores fizeram entrevistas semiestruturadas 
+com colaboradores e aplicaram o Processo Analítico Hierárquico (PAH). Após descobrirem as prioridades, a rede foi montada em um 
+banco de dados relacional, ligando os nós através dos seus \textit{ids}. O estudo deixa evidente as limitações de modelos estáticos como esse, 
+formando um rastreamento visual das conexões complexo e pouco intuitivo para os gestores responsáveis pela tomada de decisão. 
+
+\subsection{Aplicação em Transformação Digital}
+
+No campo da Transformação Digital, \citeonline{sathananthan2020digital} adaptaram a RDB clássica para
+projetos de Transformação Digital no setor químico industrial. Essa adaptação aconteceu porque, segundo os autores, a RDB 
+apresenta duas limitações em iniciativas de digitalização: em primeiro lugar, cada equipe define livremente seus próprios elementos 
+e terminologias, impossibilitando que se compare diferentes projetos e em segundo lugar, a rede clássica não permite mensurar a 
+contribuição individual de cada tecnologia ou mudança na realização dos objetivos de investimento. 
+
+Para resolver esses problemas, o novo modelo de RDB criado pelos autores padronizou as cinco camadas para respectivamente: 
+Tecnologias Digitais, Capacidades Digitais, Mudanças Organizacionais, Impactos Específicos e Metas de Negócio, subdividindo as 
+Capacidades Digitais em categorias. E para medir a importância relativa de cada nó, foi usado um 
+modelo matemático e uma ferramenta \textit{web} com banco de dados para ponderar o impacto econômico e qualitativo, distribuindo pesos de 
+influência nas arestas da rede.
+
+Esse artigo permite enxergar como a ideia proposta de RDB é maleável e pode ser adaptada a diferentes contextos, como 
+por exemplo trazer a RDB para o mundo digital. 
+
+\subsection{Aplicação em Tecnologia da Informação Paralela (\textit{Shadow IT})}
+
+O fenômeno da Tecnologia Paralela é caracterizado pelo uso de \textit{softwares}, dispositivos e serviços em nuvem, paralelos, pelos 
+colaboradores de uma empresa sem que ela saiba \cite{scalabrin2022benefit}. Os autores se propuseram a analisar e compreender 
+os motivos do \textit{Shadow IT} através do uso da RDB para transformá-la em valor para a organização. 
+
+Através do método da \textit{Design Science Research} (DSR) e de entrevistas semiestruturadas com 14 profissionais do setor tecnológico, 
+o estudo montou a rede. Como resultado, a RDB criada mostrou que objetivos estratégicos como inovação, retenção de clientes 
+e ganho de produtividade estavam ligados a benefícios específicos encontrados na TI paralela, mas para realizar esses benefícios,
+mudanças facilitadoras como revisão periódica das políticas corporativas de segurança e criação de programas de treinamento 
+contínuo eram precisas. 
+
+O estudo comprova a utilidade da RDB em alinhar interesses de produtividade dos usuários às demandas da empresa, 
+mas ao mesmo tempo resultou em um grafo extenso e denso, evidenciando o desafio prático de desenhar e manter redes grandes com 
+ferramentas convencionais. 
+
+\subsection{Dificuldades práticas de desenhar e implementar Redes de Dependência de Benefícios}
+
+Apesar da literatura apoiar a Rede de Dependência de Benefícios como uma ferramenta eficaz para relacionar o investimento de TI 
+aos objetivos almejados pela empresa, a sua concepção apresentou algumas dificuldades. A análise dos estudos empíricos mostra 
+que esses entraves acontecem tanto na representação física com os problemas de dificuldade de iteração, manipulação e 
+visualização de grandes conjuntos de nós da rede como também na sua versão digital, com ambientes de ideação conceitual 
+separados do ambiente em que a rede é desenhada ou armazenada.
+
+Conforme descrito por \citeonline{peppard2007managing} a elaboração clássica da rede ocorre em meio a oficinas apoiada com técnicas de 
+\textit{brainstorming} e representada em quadros físicos, com o auxílio de notas autoadesivas. Os pesquisadores \citeonline{jensen2023improving} 
+advertem que essa abordagem impõe restrições expressivas na manipulação dos elementos, destacando a dificuldade para inserir novos nós 
+e redesenhar fluxos, atrasando os ciclos iterativos de refinamento. 
+
+Esses fatos mostram que as dificuldades práticas da RDB não são provocadas por erros em seus princípios teóricos, mas pela ausência de
+suporte computacional adequado. A persistência em métodos puramente analógicos ou em diagramadores gráficos generalistas e estáticos
+tornam a rede pouco eficiente e dificultam a sua utilização como um instrumento interativo de apoio ao longo do ciclo de vida dos projetos.
