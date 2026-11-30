@@ -5,7 +5,7 @@ Este capítulo detalha a arquitetura e o desenvolvimento da solução proposta p
 \section{Solução proposta}
 
 O desenvolvimento desta aplicação buscou reunir, em um único ambiente digital, as capacidades da Rede de Dependência 
-de Benefícios proposta por \citeonline{ward1996evaluation} e as várias ferramentas de suporte que são necessárias
+de Benefícios proposta por \citeonline{peppard2007managing} e as várias ferramentas de suporte que são necessárias
 para detalhar e especificar os seus elementos. 
 
 Para isso, desenvolveu-se uma aplicação \textit{web} dividida em: \textit{front-end}, sendo executado no navegador
@@ -18,12 +18,13 @@ O sistema foi projetado para ser executado localmente na máquina do usuário, f
 aplicação.
 
 A linguagem base utilizada no servidor foi Python\footnote{https://www.python.org/} em conjunto com o \textit{framework} 
-\textit{web} FastAPI\footnote{https://fastapi.tiangolo.com/} responsável pelo roteamento das requisições HTTP e pela disponibilização
-da API REST. Sua escolha foi motivada pelo suporte a funções assíncronas, validação automática de dados através do 
-Pydantic\footnote{https://pydantic.dev/} e pela integração nativa com o motor de \textit{templates} 
+\textit{web} FastAPI\footnote{https://fastapi.tiangolo.com/}, responsável pelo roteamento das requisições HTTP e pela disponibilização
+da API REST. Sua escolha foi motivada pela simplicidade na definição de rotas, pela validação automática de dados por meio do
+Pydantic\footnote{https://pydantic.dev/} e pela integração nativa com o motor de \textit{templates}
 Jinja2\footnote{https://jinja.palletsprojects.com}.
 
-Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/}. Como o SQLite armazena os 
+Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/} integrado ao Object Relational Model (ORM)
+do SQLAlchemy\footnote{https://www.sqlalchemy.org/}. Como o SQLite armazena os 
 dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um protótipo funcional.
 Já a interface do usuário foi feita puramente com HTML5\footnote{https://html.spec.whatwg.org/}, 
 CSS3\footnote{https://www.w3.org/Style/CSS/} e JavaScript\footnote{https://tc39.es/ecma262/}, dispensando \textit{frameworks} externos.
@@ -37,10 +38,11 @@ para gerar o pacote instalador.
 
 \subsection{Arquitetura do sistema}
 
-A arquitetura do sistema adota o modelo cliente-servidor estruturado de forma monolítica híbrida por reunir toda a 
-lógica de negócio em um único servidor e renderizar as páginas HTML anteriormente nele, via \textit{Server Side Rendering} (SSR)
-com Jinja2 e posteriormente enviando para o navegador, onde a API REST trocará dados em JSON com o navegador nas interações
-posteriores através de chamadas assíncronas.
+A arquitetura do sistema adota o modelo cliente-servidor monolítico com abordagem híbrida por reunir toda a 
+lógica de negócio em um único servidor que renderiza as páginas HTML via \textit{Server Side Rendering} (SSR) com Jinja2,
+enquanto as operações de criação, edição,
+exclusão e importação/exportação são enviadas pelo navegador à API REST por meio de chamadas assíncronas em JSON (\textit{Fetch API}),
+recarregando a visualização após cada alteração estrutural para manter a sincronia com o banco de dados.
 
 A arquitetura divide-se em três camadas lógicas: 
 
@@ -59,17 +61,18 @@ Com o objetivo de cobrir todas as necessidades da Rede de Dependência de Benef�
 mapear os seguintes recursos para o protótipo:
 
 \begin{itemize}
-    \item Gerenciamento de projetos e nós: criar, atualizar, ler e deletar redes e nós da rede;
-    \item Divisão dos nós: a rede divide os nós por domínio;
-    \item Validação da rede: a rede permite apenas ligações corretas definidas na literatura;
-    \item Importar e exportar: a rede permite exportar e importar redes em formato JSON.
+    \item Gerenciamento de redes, nós e ligações: criar, visualizar, renomear, duplicar e excluir redes, além de criar, editar e excluir nós e conexões;
+    \item Divisão por domínio e metadados específicos: organização visual nos cinco domínios da RDB, com campos comuns (\textit{nome}, \textit{descrição} e \textit{status}) e atributos específicos conforme a literatura \cite{ward2008building, peppard2007managing} (\textit{métrica} e \textit{dono} para Benefícios; \textit{dono} e \textit{prazo} para Facilitadores de Mudanças e Mudanças Organizacionais);
+    \item Validação estrutural da rede: permissão apenas das ligações válidas entre domínios e bloqueio de autolaços e conexões duplicadas;
+    \item Portabilidade: exportação e importação completas da rede (nós, metadados e ligações) em formato JSON.
 \end{itemize}
 
 \subsection{Limites da solução}
 
-Por ser um protótipo funcional, este \textit{software} não exige autenticação do usuário, opera em um ambiente local para 
-uso individual e não permite o trabalho colaborativo concorrente. Além disso, o desenho das ligações entre os nós também é simples, 
-feito através do roteamento estático, podendo gerar dificuldades na leitura de redes muito grandes.
+Por ser um protótipo funcional, este \textit{software} não exige autenticação, opera em ambiente local para uso individual e não suporta
+edição colaborativa concorrente em tempo real. Em \textit{workshops} presenciais, o seu uso pode ser feito em um projetor,
+com troca de versões via arquivos JSON. Além disso, a validação estrutural de arquivos JSON externos na
+importação e o roteamento mais organizado das arestas ficam delimitados como melhorias futuras.
 
 \section{O desenho da aplicação}
 
@@ -93,7 +96,7 @@ uma nova rede em branco ou acessar uma já criada e permite abrir um menu flutua
 
 Ao criar ou selecionar uma nova rede, o usuário é direcionado para a interface do editor, ilustrada 
 na Figura~\ref{fig:tela 2 vazia}. A organização visual separa os cinco domínios fundamentais da metodologia
-de \citeonline{ward1996evaluation}. As colunas são 
+de \citeonline{peppard2007managing}. As colunas são 
 identificadas por cabeçalhos respectivamente da esquerda para a direita como: Facilitadores de TI, Facilitadores de Mudanças, 
 Mudanças Organizacionais, Benefícios e Objetivos de Investimento. Na barra superior, estão os botões para inclusão
 de novos nós, estabelecimento de conexões entre eles, exclusão, importação e exportação em JSON, além do botão de retorno 
@@ -150,10 +153,10 @@ nó de origem e o de destino para o sistema validar se aquela ligação é poss�
 Foi implementado o recurso de exportação e importação da rede em formato JSON. Para exportar, o \textit{back-end} agrupa a lista
 de nós
 e ligações de uma rede especificada em um arquivo JSON. Para importar uma rede, esse arquivo que já foi exportado antes, é lido
-e cada nó e ligação é registrado no banco de dados atribuídos a uma nova rede que é definida com o nome padrão de ``Nova Rede''.
+e cada nó e ligação é registrado no banco de dados, atribuídos a uma nova rede que preserva seu nome.
 
 Quando o usuário insere os nós na rede, para prevenir erros lógicos de fluxo de dependência, a aplicação segue regras de criação 
-de setas definidas no \textit{back-end} da aplicação. Através de um dicionário Python, as ligações possíveis são definidas e consultadas
+de setas definidas primeiramente no \textit{front-end} e reforçadas no \textit{back-end} da aplicação. Através de um dicionário Python, as ligações possíveis são definidas e consultadas
 a cada ligação de nós. A lógica funciona da seguinte forma: Facilitadores de TI podem se ligar a eles mesmos, aos Facilitadores
 de Mudanças e às Mudanças Organizacionais, os Facilitadores de Mudanças podem se ligar a eles mesmos e às Mudanças Organizacionais,
 as Mudanças
