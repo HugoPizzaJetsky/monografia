@@ -1,0 +1,66 @@
+\chapter{Considerações Finais}
+\label{cap:conclusao}
+
+Este trabalho partiu do problema de que a Rede de Dependência de Benefícios, apesar de ser uma ferramenta eficaz para relacionar 
+os investimentos de TI aos objetivos de negócio \cite{peppard2007managing}, costuma ser construída através de métodos manuais em 
+quadros físicos, o que dificulta a iteração sobre os seus elementos e o registro da especificação de cada nó \cite{jensen2023improving}. 
+
+O objetivo geral deste trabalho era propor, desenvolver e avaliar um ambiente visual digital próprio para gerenciamento dos 
+benefícios em iniciativas de mudança, utilizando o conceito de RDB, analisando a sua eficácia e viabilidade prática através de 
+um estudo de caso. Esse objetivo foi alcançado com o desenvolvimento do protótipo \textit{bdn-visual-editor}, fundamentado nos 
+conceitos apresentados no Capítulo~\ref{cap:fundamentacao} e com a arquitetura descrita no Capítulo~\ref{cap:metodologia}, e com a 
+sua aplicação no 
+estudo de caso de implantação de CI/CD apresentado no Capítulo~\ref{cap:estudo}, no qual a ferramenta se mostrou viável para 
+construir uma rede completa, com os cinco domínios, os metadados de cada nó e as regras de ligação da RDB.
+
+Em relação aos objetivos específicos, cada um deles foi atendido da seguinte forma:
+
+\begin{itemize}
+    \item Definir os requisitos e o escopo funcional para o desenvolvimento de um ambiente visual de RDB: os requisitos foram 
+    extraídos da literatura estudada na pesquisa bibliográfica e organizados nas funcionalidades descritas na 
+    Seção~\ref{sec:funcionalidades}, que são o gerenciamento de redes, nós e ligações, a divisão por domínio com metadados específicos, 
+    a validação estrutural da rede e a portabilidade em JSON. O escopo também foi delimitado na Seção~\ref{sec:limites}, deixando claro 
+    o que ficou de fora do protótipo;
+    \item Projetar a arquitetura e implementar iterativamente o protótipo do \textit{software} proposto: foi projetada uma arquitetura 
+    cliente-servidor monolítica e híbrida, dividida nas camadas de apresentação, aplicação e persistência, e implementada com Python, 
+    FastAPI, SQLite e SQLAlchemy no \textit{back-end} e HTML5, CSS3 e JavaScript no \textit{front-end}. A aplicação foi também empacotada 
+    como um programa instalável para Windows, facilitando a sua distribuição;
+    \item Definir e caracterizar o cenário do estudo de caso para testes: foi definido o cenário de uma equipe de desenvolvimento de 
+    \textit{software} que precisa implantar um fluxo de Integração Contínua e Testes Automatizados, caracterizado na 
+    Seção~\ref{sec:cenario} com o contexto da equipe, o problema enfrentado e a justificativa do uso da RDB;
+    \item Aplicar a ferramenta desenvolvida no cenário escolhido, identificando facilidades, barreiras e a eficácia sob a perspectiva 
+    dos usuários: a ferramenta foi aplicada no cenário, com a construção de uma rede de 18 nós e 23 ligações e a execução dos casos de 
+    verificação funcional da Tabela~\ref{tab:verificacao}, e as facilidades e barreiras foram registradas no relato técnico da 
+    Seção~\ref{sec:discussao}. Esse objetivo foi atendido de forma parcial no que diz respeito à perspectiva dos usuários, já que a 
+    aplicação foi feita pelo próprio autor sobre um cenário modelado, sem a participação de usuários externos, então a percepção 
+    registrada é a do autor como usuário da ferramenta.
+\end{itemize}
+
+Como contribuição técnica, este trabalho entrega um protótipo funcional que reúne, em um único ambiente, a construção visual da 
+RDB e a especificação dos seus elementos, com a validação das ligações entre domínios feita tanto no \textit{front-end} quanto no 
+\textit{back-end}, a filtragem dos metadados de acordo com o domínio de cada nó e a exportação e importação das redes em JSON, 
+incluindo o remapeamento dos identificadores dos nós. Como contribuição acadêmica, o trabalho mostra como os conceitos da RDB descritos 
+na literatura \cite{peppard2007managing, ward2008building, ward2013deliver} podem ser transformados em requisitos e regras de 
+\textit{software}, e apresenta um exemplo de aplicação da RDB na área de desenvolvimento de \textit{software}, que pode servir como 
+material de apoio para quem deseja entender e aplicar a gestão de benefícios em projetos dessa área.
+
+Por outro lado, o estudo de caso também mostrou as limitações do protótipo atual, que servem como base para os trabalhos futuros. 
+Como continuação deste trabalho, sugere-se:
+
+\begin{itemize}
+    \item Implementar o suporte multiusuário com edição colaborativa em tempo real, permitindo que vários participantes de um 
+    \textit{workshop} construam a mesma rede ao mesmo tempo, o que exigiria trocar o banco de dados local por um servidor 
+    de banco de dados compartilhado;
+    \item Implementar a autenticação e o controle de acesso dos usuários, necessários a partir do momento em que a ferramenta for 
+    usada por mais de uma pessoa ou hospedada em um servidor;
+    \item Implementar a validação de esquema do JSON na importação, verificando os campos obrigatórios de cada nó, os domínios 
+    existentes e as regras de ligação entre domínios, além de mostrar mensagens de erro claras para o usuário quando o arquivo for inválido;
+    \item Implementar um roteamento avançado das arestas, evitando que as setas passem por cima dos nós e se cruzem, melhorando a 
+    leitura de redes maiores;
+    \item Realizar uma avaliação da ferramenta com usuários reais, como gestores e equipes de desenvolvimento, em um contexto 
+    organizacional, para medir a percepção deles sobre a sua utilidade e facilidade de uso em comparação com os métodos manuais.
+\end{itemize}
+
+Por fim, espera-se que este trabalho contribua para tornar a gestão de benefícios mais acessível dentro das equipes de 
+desenvolvimento de \textit{software}, ajudando a mostrar que um investimento em tecnologia só gera benefícios quando ele está 
+ligado às mudanças na forma de trabalhar das pessoas e aos objetivos que a organização deseja alcançar.

@@ -68,7 +68,7 @@ BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
 	pdfsubject={\imprimirpreambulo},
 	pdfcreator={LaTeX com a classe IC-UFMT versao 2014},
 	% % insira aqui suas palavras chaves relacionados ao seu trabalho
-	pdfkeywords={abnt}{latex}{abntex}{abntex2}{trabalho acadêmico}, 
+	pdfkeywords={Gestão de Benefícios}{Rede de Dependência de Benefícios}{Desenvolvimento de Software}{Ferramenta Visual}{Integração Contínua}, 
 	colorlinks=true,       		% false: boxed links; true: colored links
 	linkcolor=blue,          	% color of internal links
 	citecolor=blue,        		% color of links to bibliography
@@ -151,7 +151,7 @@ BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
 % incluíndo o resumo do trabalho (em inglês)
 % ver arquivo abstract.tex para ajustar o texto que irá aparecer aqui
 % não necessário em trabalho de conclusão para curso de graduação
-%\include{abstract}
+\include{abstract}
 
 % ---
 % inserir o sumario
@@ -172,9 +172,9 @@ BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
 % ---
 % inserir lista de tabelas (descomente caso adicione tabelas no trabalho)
 % ---
-%\pdfbookmark[0]{\listtablename}{lot}
-%\listoftables*
-%\cleardoublepage
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
 
 
 
@@ -182,11 +182,21 @@ BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
 % inserir lista de abreviaturas e siglas
 % ---
 \begin{siglas}
+	\item[API] \textit{Application Programming Interface} (Interface de Programação de Aplicações)
+	\item[CI/CD] \textit{Continuous Integration / Continuous Delivery} (Integração Contínua e Entrega Contínua)
 	\item[CRM] \textit{Customer Relationship Management} (Gestão de Relacionamento com o Cliente)
+	\item[DOM] \textit{Document Object Model}
 	\item[GB] Gestão de Benefícios
+	\item[GUI] \textit{Graphical User Interface} (Interface Gráfica com o Usuário)
+	\item[HTTP] \textit{Hypertext Transfer Protocol}
 	\item[IC] Instituto de Computação
+	\item[JSON] \textit{JavaScript Object Notation}
+	\item[ORM] \textit{Object Relational Mapping} (Mapeamento Objeto-Relacional)
 	\item[RDB] Rede de Dependência de Benefícios (\textit{Benefit Dependency Network})
+	\item[REST] \textit{Representational State Transfer}
 	\item[ROI] \textit{Return on Investment} (Retorno sobre o Investimento)
+	\item[SSR] \textit{Server Side Rendering} (Renderização no Lado do Servidor)
+	\item[SVG] \textit{Scalable Vector Graphics}
 	\item[TI] Tecnologia da Informação
 	\item[UFMT] Universidade Federal de Mato Grosso
 \end{siglas}
@@ -212,6 +222,8 @@ BENEFÍCIOS EM INICIATIVAS DE MUDANÇA NO DESENVOLVIMENTO DE SOFTWARE}
 \include{introducao}
 \include{fundamentacao}
 \include{metodologia}
+\include{estudo_caso}
+\include{conclusao}
 
 
 % ----------------------------------------------------------

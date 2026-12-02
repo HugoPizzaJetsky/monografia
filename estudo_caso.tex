@@ -1,0 +1,409 @@
+\chapter{Estudo de Caso, Validação e Discussão}
+\label{cap:estudo}
+
+Este capítulo apresenta o estudo de caso de aplicação da ferramenta desenvolvida, descrevendo o cenário escolhido, a construção 
+da Rede de Dependência de Benefícios no protótipo, a verificação funcional feita sobre ela e, por fim, o relato técnico com a 
+discussão dos resultados observados.
+
+A validação foi conduzida como um estudo de caso de aplicação e verificação funcional sobre um
+cenário modelado, como foi previsto no ciclo de testes do projeto. O cenário foi elaborado com base 
+em situações comuns em equipes de desenvolvimento de \textit{software}. Assim, não foram 
+realizadas entrevistas ou testes com usuários externos, por isso os resultados apresentados aqui se referem ao comportamento do 
+protótipo e às facilidades e limitações percebidas durante a sua aplicação no cenário.
+
+\section{Caracterização do Cenário de Estudo}
+\label{sec:cenario}
+
+O cenário escolhido é o de uma equipe de desenvolvimento de \textit{software} de pequeno porte, formada por um gerente de projeto, 
+um líder técnico, cinco desenvolvedores, um analista de qualidade e um analista de infraestrutura, responsável pela manutenção 
+e evolução de um sistema \textit{web} usado pelos clientes da empresa.
+
+Nessa equipe, o código de cada funcionalidade fica muito tempo em ramos separados e só é juntado ao ramo principal no fim 
+de cada ciclo, causando conflitos de integração demorados para resolver. Os testes são feitos quase todos manualmente pelo 
+analista de qualidade, perto da data de entrega, e a publicação das versões é feita à mão no servidor pelo analista de 
+infraestrutura. Como consequência, muitos defeitos só são descobertos pelos próprios clientes depois da publicação, e cada nova 
+versão demora para ser entregue, já que a equipe tem medo de publicar mudanças sem ter certeza de que nada quebrou.
+
+Para resolver esse problema, a empresa decidiu investir na implantação de um fluxo de Integração Contínua e Entrega Contínua 
+(CI/CD) com Testes Automatizados. Porém, como já foi discutido na introdução deste trabalho, é comum que esse tipo de investimento 
+seja justificado só pela parte técnica, como a compra ou configuração de uma ferramenta, sem deixar claro quais mudanças na forma de 
+trabalhar da equipe são necessárias e quais benefícios se espera obter com elas \cite{peppard2007managing}. Instalar um servidor de 
+integração contínua, por exemplo, não traz nenhum benefício se os desenvolvedores continuarem sem escrever testes ou continuarem 
+juntando o código só no fim do ciclo.
+
+Por isso, a RDB foi escolhida para planejar esse investimento. Ela obriga que cada tecnologia nova esteja ligada às mudanças 
+organizacionais que ela permite, e que essas mudanças estejam ligadas aos benefícios e aos objetivos de investimento 
+\cite{peppard2007managing, ward2008building}. Além disso, o cenário é adequado para testar o protótipo por ter elementos nos cinco 
+domínios da rede, por envolver diferentes responsáveis dentro da equipe e por ter benefícios que podem ser medidos com 
+indicadores comuns da área de desenvolvimento de \textit{software}, como a quantidade de defeitos e o tempo de entrega.
+
+\section{Modelagem, Execução e Validação da Rede no Protótipo}
+\label{sec:modelagem}
+
+A rede foi construída no \textit{bdn-visual-editor} seguindo a ordem recomendada pela literatura, da direita para a esquerda, 
+partindo dos objetivos de investimento até chegar aos facilitadores de TI \cite{ward2013deliver}, para que o investimento fosse orientado 
+pela necessidade do negócio e não pela tecnologia.
+
+\subsection{Criação da rede}
+
+O primeiro passo foi criar uma nova rede a partir do catálogo geral, clicando no botão de criação. O sistema cria uma rede 
+com o nome padrão ``Nova Rede'' e abre diretamente o editor em branco. Nele, o nome da rede foi alterado no campo de título 
+da barra superior para ``RDB - Implantação de CI/CD'', que é salvo automaticamente quando o campo perde o foco.
+
+% ---------------------------------------------------------------
+% [INSERIR FIGURA 6] -> troque o \fbox pela linha \includegraphics
+% ---------------------------------------------------------------
+\begin{figure}[!htb]
+    \centering
+    \caption{Editor em branco da rede do estudo de caso, já renomeada.}
+    \label{fig:estudo criacao}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 6: print do editor logo depois de criar a rede, com as cinco colunas vazias e o campo de título da barra 
+    superior já preenchido com ``RDB - Implantação de CI/CD''.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 1 criacao.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\subsection{Inserção dos nós nos cinco domínios}
+
+Os nós foram inseridos pelo botão ``+'' da barra superior, que abre uma janela flutuante pedindo o nome do elemento e o 
+domínio (camada) a qual ele pertence, como mostra a Figura~\ref{fig:estudo novo no}. Depois de adicionado, o nó aparece na coluna do seu 
+domínio.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Janela de inserção de um novo nó no domínio de Objetivos de Investimento.}
+    \label{fig:estudo novo no}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 7: print da janela ``+'' aberta, com o campo ``Nome do Elemento'' preenchido com ``Reduzir falhas em produção'' 
+    e o campo ``Domínio (Camada)'' com ``Objetivos de Investimento'' selecionado.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 2 novo no.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+Seguindo a ordem da direita para a esquerda, foram cadastrados:
+
+\begin{enumerate}
+    \item Objetivos de Investimento: os dois objetivos que justificam o investimento, reduzir as falhas em produção e acelerar a 
+    entrega de novas versões;
+    \item Benefícios: quatro benefícios que, quando concretizados, permitem alcançar esses objetivos, como a diminuição dos 
+    defeitos relatados pelos clientes e a redução do tempo entre o \textit{commit} e a publicação;
+    \item Mudanças Organizacionais: quatro mudanças permanentes na forma de trabalhar da equipe, como integrar o código no ramo
+    principal todos os dias e só aceitar \textit{pull requests} com o \textit{pipeline} aprovado;
+    \item Facilitadores de Mudanças: quatro mudanças não permanentes que preparam a equipe para as mudanças organizacionais, como o 
+    treinamento em testes automatizados e a definição do padrão de ramificação do repositório;
+    \item Facilitadores de TI: quatro tecnologias que passam a fazer parte da equipe, sendo o servidor de integração contínua, o 
+    \textit{framework} de testes automatizados, o ambiente de homologação em contêineres e o repositório Git com proteção de ramos.
+\end{enumerate}
+
+No total foram inseridos 18 nós, que estão listados na Tabela~\ref{tab:nos estudo} com os seus metadados.
+
+\subsection{Preenchimento dos metadados}
+
+Depois de inserir os nós, os metadados de cada um foram preenchidos clicando sobre o nó, o que abre a janela flutuante de 
+detalhes. Essa janela mostra apenas os campos que fazem sentido para o domínio do nó, conforme a literatura 
+\cite{ward2008building, peppard2007managing}: todos os nós têm \textit{nome}, \textit{descrição} e \textit{status}; os nós de 
+Benefícios têm também \textit{métrica} e \textit{dono}; e os nós de Facilitadores de Mudanças e de Mudanças Organizacionais têm 
+\textit{dono} e \textit{prazo}. Os nós de Facilitadores de TI e de Objetivos de Investimento ficam apenas com os campos comuns.
+
+Durante o preenchimento foi conferido que a janela trocava os campos de acordo com o domínio, como mostram as 
+Figuras~\ref{fig:estudo beneficio}, \ref{fig:estudo mudanca} e \ref{fig:estudo ti}. Os campos de \textit{status} e \textit{prazo} 
+são de texto livre, então foi adotado o padrão ``Planejado'', ``Em andamento'' e ``Concluído'' para o status e o formato mês/ano 
+para os prazos.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Janela de detalhes de um nó do domínio de Benefícios.}
+    \label{fig:estudo beneficio}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 8: print da janela de detalhes do nó ``Menos defeitos relatados pelos clientes'', mostrando os campos Nome, 
+    Descrição, Status, Métrica (``Nº de defeitos relatados por mês'') e Dono (``Líder técnico''), sem o campo Prazo.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 3 beneficio.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Janela de detalhes de um nó do domínio de Mudanças Organizacionais.}
+    \label{fig:estudo mudanca}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 9: print da janela de detalhes do nó ``Aceitar pull requests só com o pipeline aprovado'', mostrando os campos 
+    Nome, Descrição, Status, Dono (``Líder técnico'') e Prazo (``03/2027''), sem o campo Métrica.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 4 mudanca.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Janela de detalhes de um nó do domínio de Facilitadores de TI.}
+    \label{fig:estudo ti}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 10: print da janela de detalhes do nó ``Servidor de integração contínua'', mostrando apenas os campos Nome, 
+    Descrição e Status (``Em andamento''), sem Métrica, Dono e Prazo.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 5 ti.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+A Tabela~\ref{tab:nos estudo} reúne os nós da rede e os metadados que foram preenchidos. As descrições foram omitidas da tabela 
+para não deixá-la muito extensa, mas foram preenchidas no protótipo para todos os nós.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Nós da RDB do estudo de caso e seus metadados.}
+    \label{tab:nos estudo}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|p{0.8cm}|p{4.6cm}|p{2.6cm}|p{3.2cm}|p{1.7cm}|}
+        \hline
+        \textbf{Cód.} & \textbf{Nome do nó} & \textbf{Dono} & \textbf{Métrica / Prazo} & \textbf{Status} \\ \hline
+        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Objetivos de Investimento}} \\ \hline
+        OI1 & Reduzir falhas em produção & -- & -- & Em andamento \\ \hline
+        OI2 & Acelerar a entrega de novas versões & -- & -- & Em andamento \\ \hline
+        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Benefícios}} \\ \hline
+        B1 & Menos defeitos relatados pelos clientes & Líder técnico & Nº de defeitos relatados por mês & Planejado \\ \hline
+        B2 & Menor tempo entre o \textit{commit} e a publicação & Gerente de projeto & Tempo médio do \textit{commit} à produção (dias) & Planejado \\ \hline
+        B3 & Menos retrabalho na integração do código & Líder técnico & Horas gastas com conflitos de \textit{merge} por \textit{sprint} & Planejado \\ \hline
+        B4 & Detecção antecipada de erros & Analista de qualidade & \% de falhas detectadas antes da revisão & Planejado \\ \hline
+        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Mudanças Organizacionais}} \\ \hline
+        MO1 & Integrar o código no ramo principal diariamente & Líder técnico & 04/2027 & Planejado \\ \hline
+        MO2 & Aceitar \textit{pull requests} só com o \textit{pipeline} aprovado & Líder técnico & 03/2027 & Planejado \\ \hline
+        MO3 & Escrever testes junto com cada funcionalidade & Equipe de desenvolvimento & 04/2027 & Planejado \\ \hline
+        MO4 & Publicar versões pelo \textit{pipeline} automatizado & Analista de infraestrutura & 05/2027 & Planejado \\ \hline
+        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Facilitadores de Mudanças}} \\ \hline
+        FM1 & Treinamento em testes automatizados & Líder técnico & 02/2027 & Em andamento \\ \hline
+        FM2 & Definir o padrão de ramificação do repositório & Líder técnico & 01/2027 & Concluído \\ \hline
+        FM3 & Definir critérios de aceite de \textit{pull request} & Gerente de projeto & 02/2027 & Em andamento \\ \hline
+        FM4 & Criar testes para os módulos críticos existentes & Analista de qualidade & 03/2027 & Planejado \\ \hline
+        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Facilitadores de TI}} \\ \hline
+        TI1 & Servidor de integração contínua & -- & -- & Em andamento \\ \hline
+        TI2 & \textit{Framework} de testes automatizados & -- & -- & Concluído \\ \hline
+        TI3 & Ambiente de homologação em contêineres & -- & -- & Planejado \\ \hline
+        TI4 & Repositório Git com proteção de ramos & -- & -- & Concluído \\ \hline
+    \end{tabular}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{table}
+\FloatBarrier
+
+\subsection{Criação das ligações e verificação das regras entre domínios}
+
+Com os nós cadastrados, as ligações foram criadas ativando o botão ``Conectar'' e clicando primeiro no nó de origem e depois 
+no nó de destino. Cada ligação representa uma dependência: o nó de origem permite ou contribui para o nó de destino. Foram criadas 23 
+ligações, listadas na Tabela~\ref{tab:ligacoes estudo}, incluindo ligações dentro de um mesmo domínio, como o ambiente de homologação em 
+contêineres (TI3), que é usado pelo servidor de integração contínua (TI1), e a detecção antecipada de erros (B4), que contribui para 
+que menos defeitos cheguem aos clientes (B1).
+
+\begin{table}[!htb]
+    \centering
+    \caption{Ligações da RDB do estudo de caso.}
+    \label{tab:ligacoes estudo}
+    \small
+    \begin{tabular}{|p{4.6cm}|p{9.2cm}|}
+        \hline
+        \textbf{Tipo de ligação} & \textbf{Ligações criadas (origem $\rightarrow$ destino)} \\ \hline
+        TI $\rightarrow$ TI & TI3 $\rightarrow$ TI1 \\ \hline
+        TI $\rightarrow$ Fac. de Mudanças & TI2 $\rightarrow$ FM1; TI2 $\rightarrow$ FM4; TI4 $\rightarrow$ FM2 \\ \hline
+        TI $\rightarrow$ Mud. Organizacionais & TI1 $\rightarrow$ MO2; TI1 $\rightarrow$ MO4; TI3 $\rightarrow$ MO4; TI4 $\rightarrow$ MO2 \\ \hline
+        Fac. de Mudanças $\rightarrow$ Fac. de Mudanças & FM1 $\rightarrow$ FM4 \\ \hline
+        Fac. de Mudanças $\rightarrow$ Mud. Organizacionais & FM1 $\rightarrow$ MO3; FM2 $\rightarrow$ MO1; FM3 $\rightarrow$ MO2; FM4 $\rightarrow$ MO2 \\ \hline
+        Mud. Organizacionais $\rightarrow$ Benefícios & MO1 $\rightarrow$ B2; MO1 $\rightarrow$ B3; MO2 $\rightarrow$ B1; MO2 $\rightarrow$ B4; MO3 $\rightarrow$ B4; MO4 $\rightarrow$ B2 \\ \hline
+        Benefícios $\rightarrow$ Benefícios & B4 $\rightarrow$ B1 \\ \hline
+        Benefícios $\rightarrow$ Objetivos & B1 $\rightarrow$ OI1; B2 $\rightarrow$ OI2; B3 $\rightarrow$ OI2 \\ \hline
+    \end{tabular}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{table}
+\FloatBarrier
+
+Durante a criação das ligações também foram feitas tentativas propositais de ligações que não são permitidas pela RDB, para 
+verificar se as regras descritas na Seção~\ref{sec:regras} estavam funcionando. Foram testadas, por exemplo, uma ligação de um 
+Facilitador de TI direto para um Benefício (TI1 $\rightarrow$ B1), uma ligação no sentido contrário da rede, de um Benefício para uma 
+Mudança Organizacional (B1 $\rightarrow$ MO2), e uma ligação de um Objetivo de Investimento para um Benefício (OI1 $\rightarrow$ B1). Em 
+todos os casos o \textit{front-end} mostrou o aviso ``Essa ligação não é permitida pelas regras da RDB.'' e nenhuma seta foi criada, 
+como mostra a Figura~\ref{fig:estudo invalida}. As mesmas ligações enviadas diretamente para a API REST foram recusadas pelo 
+\textit{back-end} com a mensagem ``Ligação não permitida entre essas camadas.'', confirmando a validação nas duas camadas.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Aviso exibido ao tentar criar uma ligação não permitida.}
+    \label{fig:estudo invalida}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 11: print do editor no modo ``Conectar'', com o nó ``Servidor de integração contínua'' selecionado como origem e o 
+    aviso ``Essa ligação não é permitida pelas regras da RDB.'' aparecendo depois de clicar no nó ``Menos defeitos relatados pelos 
+    clientes''.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 6 ligacao invalida.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+Também foi verificado o bloqueio de autolaços e de ligações duplicadas. Ao clicar duas vezes no mesmo nó no modo ``Conectar'', o 
+\textit{front-end} apenas desfaz a seleção do nó de origem, e uma tentativa de autolaço enviada diretamente à API é recusada com a 
+mensagem ``Um nó não pode ser conectado a ele mesmo.''. Já ao repetir uma ligação que já existia (MO2 $\rightarrow$ B1), o sistema 
+não criou uma segunda seta e a rede continuou com as mesmas 23 ligações.
+
+A Figura~\ref{fig:estudo rede completa} mostra a rede completa do estudo de caso no editor, com os 18 nós distribuídos nas cinco 
+colunas e as setas de dependência entre eles.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{RDB completa do estudo de caso de implantação de CI/CD no protótipo.}
+    \label{fig:estudo rede completa}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}
+    [INSERIR FIGURA 12: print do editor com a rede completa, mostrando os 18 nós nas cinco colunas e as 23 setas. Se possível, 
+    usar a janela maximizada (F11) para caberem todos os nós.]\vspace{2cm}}}
+    % \includegraphics[width=\textwidth]{estudo 7 rede completa.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\subsection{Exportação e importação em JSON}
+
+Com a rede pronta, ela foi exportada pelo botão ``Exportar'', gerando um arquivo JSON com o nome da rede. Ao abrir o 
+arquivo em um editor de texto, foi conferido que ele contém o nome da rede, a lista com os 18 nós e a lista com as 23 ligações, e que 
+cada nó leva apenas os metadados do seu domínio, ou seja, os Benefícios levam \textit{métrica} e \textit{dono}, as Mudanças 
+Organizacionais e os Facilitadores de Mudanças levam \textit{dono} e \textit{prazo}, e os demais apenas \textit{nome}, 
+\textit{descrição} e \textit{status}. A Figura~\ref{fig:estudo json} mostra um trecho do arquivo.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Trecho do arquivo JSON exportado da rede do estudo de caso.}
+    \label{fig:estudo json}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 13: print do arquivo JSON exportado aberto no Bloco de Notas ou no VS Code, mostrando o 
+    campo ``nome'', o começo da lista ``nos'' com um Benefício (com ``metrica'' e ``dono'') e uma Mudança Organizacional (com 
+    ``dono'' e ``prazo''), e o começo da lista ``ligacoes'' com ``no\_origem\_id'' e ``no\_destino\_id''.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 8 json.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+Em seguida, o mesmo arquivo foi importado pelo botão ``Importar''. O sistema criou uma nova rede com o mesmo nome e abriu 
+o editor diretamente nela. A rede importada ficou com os mesmos 18 nós, os mesmos metadados e as mesmas 23 ligações da rede original, 
+mesmo com todos os nós recebendo novos identificadores no banco de dados, o que confirma que o remapeamento dos identificadores 
+descrito na Seção~\ref{sec:regras} reconstrói a rede corretamente. Por fim, a rede também foi duplicada pelo menu do catálogo 
+geral, gerando a rede ``RDB - Implantação de CI/CD (Cópia)'', que foi usada para testar a exclusão de um nó: ao excluir o nó MO2, 
+ele e as seis ligações ligadas a ele foram removidos, sem afetar a rede original.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Catálogo geral com a rede original, a rede importada e a cópia.}
+    \label{fig:estudo catalogo}
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{1cm}
+    [INSERIR FIGURA 14: print do catálogo geral (``Minhas redes'') mostrando a rede ``RDB - Implantação de CI/CD'', a rede importada 
+    com o mesmo nome e a ``RDB - Implantação de CI/CD (Cópia)'', com o menu de três pontos aberto em uma delas mostrando 
+    ``Duplicar rede'' e ``Excluir rede''.]\vspace{1cm}}}
+    % \includegraphics[width=0.95\textwidth]{estudo 9 catalogo.png}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{figure}
+\FloatBarrier
+
+\subsection{Síntese da verificação funcional}
+
+A Tabela~\ref{tab:verificacao} resume os casos de verificação executados sobre o cenário modelado, com o resultado esperado e o 
+resultado obtido em cada um.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Casos de verificação funcional executados sobre o cenário modelado.}
+    \label{tab:verificacao}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|p{0.95cm}|p{4.7cm}|p{5.6cm}|p{1.6cm}|}
+        \hline
+        \textbf{Caso} & \textbf{Ação} & \textbf{Resultado esperado} & \textbf{Obtido} \\ \hline
+        CV01 & Criar e renomear uma rede & Rede criada no catálogo e nome salvo ao sair do campo & Conforme \\ \hline
+        CV02 & Inserir nós nos cinco domínios & Cada nó aparece na coluna do seu domínio & Conforme \\ \hline
+        CV03 & Editar nó de Benefícios & Exibe nome, descrição, status, métrica e dono & Conforme \\ \hline
+        CV04 & Editar nó de Facilitadores de Mudanças ou de Mudanças Organizacionais & Exibe nome, descrição, status, dono e prazo & Conforme \\ \hline
+        CV05 & Editar nó de Facilitadores de TI ou de Objetivos de Investimento & Exibe apenas nome, descrição e status & Conforme \\ \hline
+        CV06 & Criar as 23 ligações válidas & Setas desenhadas entre os nós corretos & Conforme \\ \hline
+        CV07 & Tentar ligações proibidas (TI1$\rightarrow$B1, B1$\rightarrow$MO2, OI1$\rightarrow$B1) & Aviso no \textit{front-end}, recusa no \textit{back-end} e nenhuma seta criada & Conforme \\ \hline
+        CV08 & Tentar ligar um nó a ele mesmo & Seleção desfeita no \textit{front-end} e recusa no \textit{back-end} & Conforme \\ \hline
+        CV09 & Repetir uma ligação existente & Nenhuma ligação duplicada & Conforme \\ \hline
+        CV10 & Exportar a rede & JSON com nome, 18 nós, 23 ligações e metadados por domínio & Conforme \\ \hline
+        CV11 & Importar o JSON exportado & Nova rede com mesmo nome, nós, metadados e ligações & Conforme \\ \hline
+        CV12 & Duplicar a rede e excluir um nó na cópia & Cópia criada; nó e suas ligações removidos só na cópia & Conforme \\ \hline
+    \end{tabular}
+    \vspace{2mm}
+    \\ \small Fonte: Elaborado pelo Autor.
+\end{table}
+\FloatBarrier
+
+\section{Relato Técnico e Discussão dos Resultados}
+\label{sec:discussao}
+
+A aplicação do protótipo no cenário de implantação de CI/CD permitiu observar algumas facilidades em relação à construção 
+da RDB através de métodos manuais em quadros físicos, como é descrito por \citeonline{peppard2007managing} e por 
+\citeonline{jensen2023improving}, e também algumas limitações do protótipo atual.
+
+\subsection{Facilidades observadas}
+
+A primeira facilidade observada foi na iteração sobre a rede. Na construção física, \citeonline{jensen2023improving} destacam a 
+dificuldade de inserir novos nós e redesenhar os fluxos, já que é preciso remover as notas adesivas e apagar as setas antigas. No 
+protótipo, durante a modelagem do cenário, foi possível renomear nós, incluir nós novos depois que a rede já estava ligada, 
+como o ambiente de homologação em contêineres (TI3), e excluir e refazer ligações sem precisar reorganizar o resto 
+da rede, já que as setas são redesenhadas automaticamente a partir da posição dos nós.
+
+A segunda facilidade foi o registro da especificação de cada nó junto com a própria rede. Em um quadro físico, as informações de 
+responsável, métrica e prazo costumam ficar em documentos separados ou simplesmente não são registradas. No protótipo, essas 
+informações ficam guardadas no próprio nó, e a janela de detalhes mostra só os campos pertinentes ao domínio, o que funciona como 
+um lembrete das recomendações da literatura, como atribuir uma métrica e um dono a cada benefício \cite{ward2008building} e um 
+responsável e um prazo para cada mudança \cite{peppard2007managing}. No cenário, isso ajudou a perceber que todos os benefícios 
+precisavam de um indicador que a equipe conseguisse medir, como a quantidade de defeitos por mês, em vez de benefícios vagos como 
+``melhorar a qualidade''.
+
+A terceira facilidade foi a validação das ligações. As regras entre domínios impediram ligações que não fazem sentido na RDB, 
+como ligar uma tecnologia direto a um benefício. Esse bloqueio força o raciocínio que a rede propõe: um servidor de integração 
+contínua sozinho não gera benefício, ele precisa estar ligado a uma mudança na forma de trabalhar, como só aceitar mudanças com o 
+\textit{pipeline} aprovado. Em um quadro físico, nada impede que uma seta seja desenhada de forma errada, e esse tipo de erro 
+depende da atenção do facilitador do \textit{workshop}.
+
+Por fim, a exportação e a importação em JSON e a duplicação de redes facilitaram guardar versões da rede e testar alterações em 
+uma cópia sem perder a versão original, o que no quadro físico normalmente depende de fotografias do quadro, que não podem ser 
+editadas depois.
+
+\subsection{Limitações observadas}
+
+Por outro lado, a aplicação também deixou evidente as limitações do protótipo, a maioria delas já delimitadas na 
+Seção~\ref{sec:limites}.
+
+A principal limitação é o uso local e monousuário. O protótipo roda na máquina do usuário, com o banco de dados em um arquivo local, 
+e não possui autenticação nem edição colaborativa em tempo real. Como a RDB é construída tradicionalmente em \textit{workshops} com 
+várias pessoas \cite{peppard2007managing, jensen2023improving}, no cenário estudado a construção colaborativa teria que ser feita com 
+uma pessoa operando o protótipo em um projetor enquanto os outros participantes discutem, ou com a troca de arquivos JSON entre os 
+membros da equipe, o que pode gerar várias versões diferentes da mesma rede sem uma forma de juntar as alterações.
+
+A segunda limitação é a ausência de validação de esquema do JSON na importação. Durante a verificação, foi observado que a 
+importação valida apenas a estrutura geral do arquivo (o nome da rede e as listas de nós e de ligações), mas não valida o conteúdo 
+de cada nó e de cada ligação. Com isso, um arquivo JSON editado à mão pode conter ligações que seriam proibidas pelas regras da RDB, 
+como de um Facilitador de TI para um Objetivo de Investimento, e elas são importadas mesmo assim, já que as regras de ligação 
+são verificadas apenas na criação de ligações pelo editor. Da mesma forma, um nó com um domínio inexistente é aceito, mas não aparece em 
+nenhuma coluna do editor, e um nó sem identificador causa um erro interno no servidor. Além disso, quando a importação falha, o 
+\textit{front-end} não mostra nenhuma mensagem para o usuário. Essas falhas não acontecem quando o arquivo importado foi gerado pelo 
+próprio protótipo, como no estudo de caso, mas mostram que a importação precisa ser melhorada antes de ser usada com arquivos de 
+outras fontes.
+
+Também foi percebido que, conforme a rede cresce, as setas que ligam nós distantes passam por cima de outros nós e se cruzam, 
+já que são desenhadas em linha reta, dificultando a leitura em redes maiores do que a do cenário estudado. Esse problema se 
+parece com o observado por \citeonline{scalabrin2022benefit}, em que a rede resultante foi um grafo extenso e denso. Além disso, 
+os campos de \textit{status} e \textit{prazo} são de texto livre, então cabe ao usuário manter um padrão, como foi feito neste 
+estudo de caso.
+
+Por último, é importante destacar a limitação da própria avaliação. Como a validação foi feita como uma verificação funcional sobre 
+um cenário modelado pelo autor, sem a participação de usuários externos, os resultados mostram que o protótipo atende aos requisitos 
+levantados e às regras da RDB, mas não permitem afirmar como gestores e equipes reais perceberiam a ferramenta no dia a dia. Essa 
+avaliação com usuários fica como uma continuação natural deste trabalho.

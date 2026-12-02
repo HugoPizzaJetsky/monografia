@@ -1,6 +1,46 @@
 \chapter{Metodologia}
+\label{cap:metodologia}
 
-Este capítulo detalha a arquitetura e o desenvolvimento da solução proposta para o problema investigado durante a pesquisa.
+Este capítulo apresenta a caracterização metodológica da pesquisa, as etapas que foram seguidas para o seu desenvolvimento
+e detalha a arquitetura e o desenvolvimento da solução proposta para o problema investigado durante a pesquisa.
+
+\section{Caracterização da pesquisa}
+
+Este trabalho é um estudo aplicado, já que busca produzir conhecimento para resolver um problema prático: a dificuldade de 
+construir e manter uma Rede de Dependência de Benefícios através de métodos manuais em quadros físicos \cite{jensen2023improving}.
+A abordagem utilizada é mista, exploratória-descritiva. É exploratória porque procura aprofundar os conhecimentos sobre a 
+RDB dentro do processo de Gestão de Benefícios em TI e investigar como um ambiente digital pode apoiar a construção da rede, 
+e é descritiva porque registra e descreve as características da ferramenta desenvolvida e o seu comportamento quando ela é 
+aplicada em um cenário de uso.
+
+A pesquisa foi fundamentada em uma revisão bibliográfica e na realização de um estudo de caso. A revisão bibliográfica utilizou 
+estudos primários para a compreensão dos princípios de gestão de benefícios e da RDB \cite{ward1996evaluation, peppard2007managing, ward2008building}, 
+bem como estudos secundários sobre o uso da RDB em contextos diversos \cite{hadad2017benefits, sathananthan2020digital, scalabrin2022benefit, jensen2023improving},
+que foram apresentados no Capítulo~\ref{cap:fundamentacao}. Já o estudo de caso consistiu na aplicação da ferramenta desenvolvida em um cenário da área de 
+desenvolvimento de \textit{software}, servindo de base para a validação e para o relato técnico apresentados no Capítulo~\ref{cap:estudo}.
+
+\section{Etapas da pesquisa}
+
+Para alcançar os objetivos propostos, o trabalho foi conduzido através das seguintes etapas:
+
+\begin{enumerate}
+    \item Pesquisa Bibliográfica: levantamento e leitura dos trabalhos sobre gestão de benefícios e RDB, que serviram de base para 
+    definir os domínios da rede, os metadados de cada nó e as regras de ligação implementadas no protótipo;
+    \item Engenharia de Software: o desenvolvimento da ferramenta obedeceu às etapas da engenharia de \textit{software}, desde o 
+    levantamento dos requisitos, passando pelo projeto da arquitetura, a sua implementação iterativa e os testes de \textit{software}. 
+    Os requisitos foram extraídos da literatura e organizados nas funcionalidades descritas na Seção~\ref{sec:funcionalidades}. A cada ciclo 
+    de implementação, as funcionalidades novas eram testadas manualmente sobre recortes do problema do estudo de caso antes de passar 
+    para o próximo ciclo;
+    \item Estudo de Caso: definição e caracterização de um cenário de implantação de Integração Contínua e Testes Automatizados em uma 
+    equipe de desenvolvimento de \textit{software} e a modelagem completa da sua RDB no protótipo;
+    \item Validação e Relato: verificação funcional da ferramenta sobre o cenário modelado, conferindo os metadados de cada domínio, as 
+    regras de ligação entre os domínios e a exportação e importação em JSON, com o registro das facilidades e das limitações observadas 
+    em forma de relato técnico;
+    \item Compilação e finalização: reunião dos resultados e dos relatos técnicos nesta monografia.
+\end{enumerate}
+
+As seções seguintes descrevem o resultado da etapa de Engenharia de Software, ou seja, a solução que foi proposta, a sua arquitetura,
+o desenho da aplicação e as regras implementadas.
 
 \section{Solução proposta}
 
@@ -23,7 +63,7 @@ da API REST. Sua escolha foi motivada pela simplicidade na definição de rotas,
 Pydantic\footnote{https://pydantic.dev/} e pela integração nativa com o motor de \textit{templates}
 Jinja2\footnote{https://jinja.palletsprojects.com}.
 
-Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/} integrado ao Object Relational Model (ORM)
+Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/} integrado ao mapeamento objeto-relacional (\textit{Object Relational Mapping} -- ORM)
 do SQLAlchemy\footnote{https://www.sqlalchemy.org/}. Como o SQLite armazena os 
 dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um protótipo funcional.
 Já a interface do usuário foi feita puramente com HTML5\footnote{https://html.spec.whatwg.org/}, 
@@ -48,7 +88,7 @@ A arquitetura divide-se em três camadas lógicas:
 
 \begin{enumerate}
     \item Camada de Apresentação: carrega a estrutura HTML inicial renderizada pelo Jinja2, gerencia o 
-    \textit{Document Object Model} (DOM) através de JavaScript para controlar os modais e faz chamadas assíncronas 
+    \textit{Document Object Model} (DOM) através de JavaScript para controlar os modais, faz chamadas assíncronas 
     via Fetch API e calcula o posicionamento de nós e setas;
     \item Camada de Aplicação: executa sobre o servidor ASGI Uvicorn\footnote{https://uvicorn.dev/}, processa as regras de negócio,
     executa validações de dados e verifica restrições de ligação antes de os dados irem para o banco de dados;
@@ -56,6 +96,7 @@ A arquitetura divide-se em três camadas lógicas:
 \end{enumerate}
 
 \subsection{Funcionalidades}
+\label{sec:funcionalidades}
 
 Com o objetivo de cobrir todas as necessidades da Rede de Dependência de Benefícios clássica, a literatura permitiu
 mapear os seguintes recursos para o protótipo:
@@ -68,6 +109,7 @@ mapear os seguintes recursos para o protótipo:
 \end{itemize}
 
 \subsection{Limites da solução}
+\label{sec:limites}
 
 Por ser um protótipo funcional, este \textit{software} não exige autenticação, opera em ambiente local para uso individual e não suporta
 edição colaborativa concorrente em tempo real. Em \textit{workshops} presenciais, o seu uso pode ser feito em um projetor,
@@ -129,7 +171,7 @@ SVG (\textit{Scalable Vector Graphics}).
 
 As setas direcionais que expressam a dependência entre os nós são desenhadas dinamicamente na camada SVG: um \textit{script} 
 JavaScript captura em tempo real as coordenadas espaciais relativas de cada cartão na janela de visualização 
-por meio de uma função nativa que calcula o ponto médio da borda direita do nó de origem, o conectando à
+por meio de uma função nativa que calcula o ponto médio da borda direita do nó de origem, conectando-o à
 borda esquerda do nó de destino, ou as bordas superior e inferior quando os dois pertencem ao mesmo domínio.
 
 Para garantir que a manipulação de cada nó não sobrecarregue a visualização gráfica, a edição deles é feita clicando em um nó
@@ -149,11 +191,15 @@ nó de origem e o de destino para o sistema validar se aquela ligação é poss�
 \FloatBarrier
 
 \section{Recursos e regras da rede}
+\label{sec:regras}
 
 Foi implementado o recurso de exportação e importação da rede em formato JSON. Para exportar, o \textit{back-end} agrupa a lista
-de nós
-e ligações de uma rede especificada em um arquivo JSON. Para importar uma rede, esse arquivo que já foi exportado antes, é lido
-e cada nó e ligação é registrado no banco de dados, atribuídos a uma nova rede que preserva seu nome.
+de nós, com os metadados pertinentes ao domínio de cada um,
+e as ligações de uma rede especificada em um arquivo JSON. Para importar uma rede, esse arquivo, que já foi exportado antes, é lido
+e cada nó e ligação é registrado no banco de dados, atribuídos a uma nova rede que preserva seu nome. Como os identificadores dos
+nós que estão no arquivo podem coincidir com identificadores que já existem no banco de dados, o \textit{back-end} gera novos 
+identificadores para cada nó e remapeia as ligações para eles, reconstruindo a mesma estrutura da rede original. O mesmo 
+procedimento é usado na duplicação de uma rede a partir do catálogo geral.
 
 Quando o usuário insere os nós na rede, para prevenir erros lógicos de fluxo de dependência, a aplicação segue regras de criação 
 de setas definidas primeiramente no \textit{front-end} e reforçadas no \textit{back-end} da aplicação. Através de um dicionário Python, as ligações possíveis são definidas e consultadas
@@ -162,4 +208,4 @@ de Mudanças e às Mudanças Organizacionais, os Facilitadores de Mudanças pode
 as Mudanças
 Organizacionais podem se ligar a elas mesmas e aos Benefícios, os Benefícios podem se ligar a eles mesmos e aos Objetivos de
 Investimento e os Objetivos de Investimento podem se ligar a eles mesmos apenas. Por fim, o sistema impede que um nó se 
-ligue nele mesmo ou se ligue mais de uma vez a outro mesmo nó, prevenindo conexões redundantes.
+ligue a ele mesmo ou se ligue mais de uma vez ao mesmo nó, prevenindo conexões redundantes.
