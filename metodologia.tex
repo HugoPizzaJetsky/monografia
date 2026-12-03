@@ -6,7 +6,7 @@ e detalha a arquitetura e o desenvolvimento da solução proposta para o problem
 
 \section{Caracterização da pesquisa}
 
-Este trabalho é um estudo aplicado, já que busca produzir conhecimento para resolver um problema prático: a dificuldade de 
+Este trabalho é um estudo aplicado, pois busca produzir conhecimento para resolver um problema prático: a dificuldade de 
 construir e manter uma Rede de Dependência de Benefícios através de métodos manuais em quadros físicos \cite{jensen2023improving}.
 A abordagem utilizada é mista, exploratória-descritiva. É exploratória porque procura aprofundar os conhecimentos sobre a 
 RDB dentro do processo de Gestão de Benefícios em TI e investigar como um ambiente digital pode apoiar a construção da rede, 
@@ -40,7 +40,9 @@ Para alcançar os objetivos propostos, o trabalho foi conduzido através das seg
 \end{enumerate}
 
 As seções seguintes descrevem o resultado da etapa de Engenharia de Software, ou seja, a solução que foi proposta, a sua arquitetura,
-o desenho da aplicação e as regras implementadas.
+o desenho da aplicação e as regras implementadas. Durante a implementação e o refinamento do código-fonte do protótipo, bem como na 
+revisão e formatação do texto em LaTeX, utilizou-se como ferramenta de apoio a Inteligência Artificial Generativa Google Antigravity 
+(modelo Gemini), com revisão integral do autor, conforme detalhado na Declaração de Uso de Inteligência Artificial.
 
 \section{Solução proposta}
 
@@ -103,7 +105,7 @@ mapear os seguintes recursos para o protótipo:
 
 \begin{itemize}
     \item Gerenciamento de redes, nós e ligações: criar, visualizar, renomear, duplicar e excluir redes, além de criar, editar e excluir nós e conexões;
-    \item Divisão por domínio e metadados específicos: organização visual nos cinco domínios da RDB, com campos comuns (\textit{nome}, \textit{descrição} e \textit{status}) e atributos específicos conforme a literatura \cite{ward2008building, peppard2007managing} (\textit{métrica} e \textit{dono} para Benefícios; \textit{dono} e \textit{prazo} para Facilitadores de Mudanças e Mudanças Organizacionais);
+    \item Divisão por domínio e metadados específicos: organização visual nos cinco domínios da RDB, com campos comuns e específicos conforme a literatura;
     \item Validação estrutural da rede: permissão apenas das ligações válidas entre domínios e bloqueio de autolaços e conexões duplicadas;
     \item Portabilidade: exportação e importação completas da rede (nós, metadados e ligações) em formato JSON.
 \end{itemize}
@@ -130,7 +132,7 @@ uma nova rede em branco ou acessar uma já criada e permite abrir um menu flutua
     \centering
     \caption{Tela inicial do catálogo geral de redes.}
     \label{fig:tela 1}
-    \includegraphics[width=0.95\textwidth]{tela 1 f11 a.png}    
+    \includegraphics[width=0.95\textwidth]{4.png}    
     \vspace{2mm}
     \\ \small Fonte: Elaborado pelo Autor.
 \end{figure}
@@ -148,7 +150,7 @@ de novos nós, estabelecimento de conexões entre eles, exclusão, importação 
     \centering
     \caption{Interface do editor de redes em branco.}
     \label{fig:tela 2 vazia}
-    \includegraphics[width=0.95\textwidth]{tela 2 f11 a.png}
+    \includegraphics[width=0.95\textwidth]{5.png}
     \vspace{2mm}
     \\ \small Fonte: Elaborado pelo Autor.
 \end{figure}
@@ -163,16 +165,11 @@ SVG (\textit{Scalable Vector Graphics}).
     \centering
     \caption{Interface do editor com uma Rede de Dependência de Benefícios instanciada.}
     \label{fig:tela 2 preenchida}
-    \includegraphics[width=0.95\textwidth]{tela 2 f11 a p.png}
+    \includegraphics[width=0.95\textwidth]{6.png}
     \vspace{2mm}
     \\ \small Fonte: Elaborado pelo Autor.
 \end{figure}
 \FloatBarrier
-
-As setas direcionais que expressam a dependência entre os nós são desenhadas dinamicamente na camada SVG: um \textit{script} 
-JavaScript captura em tempo real as coordenadas espaciais relativas de cada cartão na janela de visualização 
-por meio de uma função nativa que calcula o ponto médio da borda direita do nó de origem, conectando-o à
-borda esquerda do nó de destino, ou as bordas superior e inferior quando os dois pertencem ao mesmo domínio.
 
 Para garantir que a manipulação de cada nó não sobrecarregue a visualização gráfica, a edição deles é feita clicando em um nó
 e uma janela flutuante é acionada e permite definir seus metadados. A Figura~\ref{fig:tela 2.1} mostra a janela flutuante de 
@@ -184,7 +181,7 @@ nó de origem e o de destino para o sistema validar se aquela ligação é poss�
     \centering
     \caption{Janela modal para cadastro e edição de metadados de um nó.}
     \label{fig:tela 2.1}
-    \includegraphics[width=0.95\textwidth]{tela 2.1 f11 a.png}
+    \includegraphics[width=0.95\textwidth]{7.png}
     \vspace{2mm}
     \\ \small Fonte: Elaborado pelo Autor.
 \end{figure}
