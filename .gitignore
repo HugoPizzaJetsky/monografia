@@ -16,7 +16,3 @@
 *.toc
 *.bak
 *~
-.vscode/
-Thumbs.db
-desktop.ini
-build/

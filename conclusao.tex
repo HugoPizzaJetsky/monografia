@@ -5,15 +5,14 @@ Este trabalho partiu do problema de que a Rede de Dependência de Benefícios, a
 os investimentos de TI aos objetivos de negócio \cite{peppard2007managing}, costuma ser construída através de métodos manuais em 
 quadros físicos, o que dificulta a iteração sobre os seus elementos e o registro da especificação de cada nó \cite{jensen2023improving}. 
 
-O objetivo geral deste trabalho era propor, desenvolver e avaliar um ambiente visual digital próprio para gerenciamento dos 
-benefícios em iniciativas de mudança, utilizando o conceito de RDB, analisando a sua eficácia e viabilidade prática através de 
-um estudo de caso. Esse objetivo foi alcançado com o desenvolvimento do protótipo \textit{RDB Digital}, fundamentado nos 
+O objetivo geral deste trabalho era desenvolver um ambiente visual digital próprio para gerenciamento dos 
+benefícios em iniciativas de mudança, utilizando o conceito de RDB. Esse objetivo foi alcançado com o desenvolvimento do MVP \textit{RDB Digital}, fundamentado nos 
 conceitos apresentados no Capítulo~\ref{cap:fundamentacao} e com a arquitetura descrita no Capítulo~\ref{cap:metodologia}, e com a 
 sua aplicação no 
 estudo de caso de implantação de CI/CD apresentado no Capítulo~\ref{cap:estudo}, no qual a ferramenta se mostrou viável para 
 construir uma rede completa, com os cinco domínios, os metadados de cada nó e as regras de ligação da RDB.
 
-Como contribuição técnica, este trabalho entrega um protótipo funcional que reúne, em um único ambiente, a construção visual da 
+Como contribuição técnica, este trabalho entrega um MVP funcional que reúne, em um único ambiente, a construção visual da 
 RDB e a especificação dos seus elementos, com a validação das ligações entre domínios feita tanto no \textit{front-end} quanto no 
 \textit{back-end}, a filtragem dos metadados de acordo com o domínio de cada nó e a exportação e importação das redes em JSON, 
 incluindo o remapeamento dos identificadores dos nós. Como contribuição acadêmica, o trabalho mostra como os conceitos da RDB descritos 
@@ -27,12 +26,12 @@ ligado às mudanças na forma de trabalhar das pessoas e aos objetivos que a org
 
 \section{Trabalhos Futuros}
 
-Em próximas versões da RDB Digital, é possível evoluir o protótipo para permitir o trabalho colaborativo em tempo real entre 
+Em próximas versões da RDB Digital, é possível evoluir o MVP para permitir o trabalho colaborativo em tempo real entre 
 múltiplos usuários com controle de acesso e sincronização em servidor remoto, além de aprimorar a manipulação visual e o roteamento 
 inteligente das arestas por meio de bibliotecas especializadas na representação de grafos, evitando que as setas cruzem sobre os cartões 
 em diagramas extensos. 
 
 Também é possível implementar uma validação estrutural rigorosa no processo de importação de arquivos JSON, garantindo que todas as regras 
 de domínio e integridade de identificadores sejam verificadas antes da persistência no banco de dados. Outras melhorias incluem a padronização 
-dos campos de metadados (como seletores fixos para \textit{status} e calendário para prazos), a exportação da rede em 
+dos campos de metadados (como seletores fixos para \textit{status} e calendário para prazos) e a exportação da rede em 
 formatos gráficos (como PNG, SVG ou PDF) para facilitar a inclusão em relatórios gerenciais.

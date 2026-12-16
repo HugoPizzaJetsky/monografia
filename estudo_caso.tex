@@ -2,10 +2,12 @@
 \label{cap:estudo}
 
 Este capítulo mostra o estudo de caso usado para testar a ferramenta na prática, explicando o cenário escolhido, como a Rede de 
-Dependência de Benefícios foi montada no protótipo e o que foi observado durante a validação. O cenário de aplicação utilizado 
+Dependência de Benefícios foi montada no MVP e o que foi observado durante a validação. O cenário de aplicação utilizado 
 foi estruturado com apoio da ferramenta de Inteligência Artificial Generativa Google Antigravity (modelo Gemini), sendo revisado e 
-ajustado para a área de desenvolvimento de \textit{software}, sem entrevistas ou testes com usuários externos. Os testes e 
-a verificação funcional no protótipo foram conduzidos pelo próprio autor, e os resultados discutem o funcionamento do \textit{software} 
+ajustado para a área de desenvolvimento de \textit{software}. Não foram realizadas entrevistas ou testes com usuários externos,
+devido à restrição
+de tempo, que inviabilizou encontrar alguma organização real ou recrutar participantes no prazo disponível. Os testes e 
+a verificação funcional no MVP foram conduzidos pelo próprio autor, e os resultados discutem o funcionamento do \textit{software} 
 e as facilidades e limitações encontradas no uso.
 
 \section{Caracterização do Cenário de Estudo}
@@ -20,14 +22,14 @@ para soltar novas versões.
 
 Para resolver esse problema, a empresa decidiu implantar um fluxo de Integração Contínua e Entrega Contínua (CI/CD) com Testes 
 Automatizados. Como apenas instalar um servidor de integração contínua não resolve o 
-problema se os desenvolvedores continuarem sem escrever testes ou juntando o código tarde, a RDB faz sentido nesse cenário, pois, 
+problema se os desenvolvedores continuarem sem escrever testes ou juntando o código tarde, a RDB faz sentido nesse cenário, pois 
 ela obriga a ligar as tecnologias escolhidas às mudanças de trabalho necessárias, aos benefícios com métricas e aos objetivos do 
 investimento \cite{peppard2007managing, ward2008building}, envolvendo os cinco domínios da rede.
 
-\section{Modelagem, Execução e Validação da Rede no Protótipo}
+\section{Modelagem, Execução e Validação da Rede no MVP}
 \label{sec:modelagem}
 
-A rede foi montada no protótipo desenvolvido, da direita para a esquerda, começando pelos objetivos de investimento até chegar nos 
+A rede foi montada no MVP desenvolvido, da direita para a esquerda, começando pelos objetivos de investimento até chegar nos 
 facilitadores de TI. No catálogo inicial foi criada uma nova rede e, já dentro do editor, 
 o nome foi trocado na barra superior para ``Implantação de CI/CD''.
 
@@ -145,7 +147,7 @@ da cópia, que apagou o nó e suas ligações sem mexer na rede original.
 \label{sec:discussao}
 
 Na comparação com os métodos manuais em quadros brancos e notas adesivas descritos por \citeonline{peppard2007managing} e 
-\citeonline{jensen2023improving}, o protótipo trouxe facilidades claras durante a modelagem do cenário. Foi bem mais simples alterar nomes, 
+\citeonline{jensen2023improving}, o MVP trouxe facilidades claras durante a modelagem do cenário. Foi bem mais simples alterar nomes, 
 adicionar nós no meio do processo e refazer setas sem precisar apagar e redesenhar o quadro inteiro. Ter os metadados dentro de cada nó 
 também ajudou bastante já que em vez de deixar métricas, donos e 
 prazos anotados em outro documento, tudo fica junto do elemento na rede, e o próprio formulário lembra o usuário de definir como cada 
@@ -153,8 +155,8 @@ benefício será medido. Além disso, o bloqueio de ligações inválidas evita 
 direto a um benefício sem passar pelas mudanças de trabalho da equipe, enquanto a exportação em JSON e a duplicação facilitam guardar versões 
 e testar mudanças sem estragar o diagrama original.
 
-Ao mesmo tempo, o teste prático deixou visíveis as limitações da versão atual do protótipo. Como ele funciona de forma local, em um 
+Ao mesmo tempo, o teste prático deixou visíveis as limitações da versão atual do MVP. Como ele funciona de forma local, em um 
 banco SQLite e para um único usuário, não há edição colaborativa em tempo real nem controle de acesso. Em um \textit{workshop} com a equipe 
 inteira, seria preciso usar o sistema em um projetor com uma pessoa operando ou ficar trocando arquivos JSON, o que pode gerar versões 
 diferentes difíceis de juntar. Por fim, como não houve testes com outros usuários, a validação confirma o funcionamento 
-técnico da ferramenta no cenário, mas ainda não mede a experiência de equipes reais.
+técnico da ferramenta no cenário, mas ainda não mede a experiência de equipes reais, devido às restrições de tempo do trabalho.

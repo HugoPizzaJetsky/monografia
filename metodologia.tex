@@ -25,14 +25,14 @@ Para alcançar os objetivos propostos, o trabalho foi conduzido através das seg
 
 \begin{enumerate}
     \item Pesquisa Bibliográfica: levantamento e leitura dos trabalhos sobre gestão de benefícios e RDB, que serviram de base para 
-    definir os domínios da rede, os metadados de cada nó e as regras de ligação implementadas no protótipo;
+    definir os domínios da rede, os metadados de cada nó e as regras de ligação implementadas no MVP;
     \item Engenharia de Software: o desenvolvimento da ferramenta obedeceu às etapas da engenharia de \textit{software}, desde o 
     levantamento dos requisitos, passando pelo projeto da arquitetura, a sua implementação iterativa e os testes de \textit{software}. 
     Os requisitos foram extraídos da literatura e organizados nas funcionalidades descritas na Seção~\ref{sec:funcionalidades}. A cada ciclo 
     de implementação, as funcionalidades novas eram testadas manualmente sobre recortes do problema do estudo de caso antes de passar 
     para o próximo ciclo;
     \item Estudo de Caso: definição e caracterização de um cenário de implantação de Integração Contínua e Testes Automatizados em uma 
-    equipe de desenvolvimento de \textit{software} e a modelagem completa da sua RDB no protótipo;
+    equipe de desenvolvimento de \textit{software} e a modelagem completa da sua RDB no MVP;
     \item Validação e Relato: verificação funcional da ferramenta sobre o cenário modelado, conferindo os metadados de cada domínio, as 
     regras de ligação entre os domínios e a exportação e importação em JSON, com o registro das facilidades e das limitações observadas 
     em forma de relato técnico;
@@ -40,7 +40,7 @@ Para alcançar os objetivos propostos, o trabalho foi conduzido através das seg
 \end{enumerate}
 
 As seções seguintes descrevem o resultado da etapa de Engenharia de Software, ou seja, a solução que foi proposta, a sua arquitetura,
-o desenho da aplicação e as regras implementadas. Durante a implementação e o refinamento do código-fonte do protótipo, bem como na 
+o desenho da aplicação e as regras implementadas. Durante a implementação e o refinamento do código-fonte do MVP, bem como na 
 revisão e formatação do texto em LaTeX, utilizou-se como ferramenta de apoio a Inteligência Artificial Generativa Google Antigravity 
 (modelo Gemini), com revisão integral do autor, conforme detalhado na Declaração de Uso de Inteligência Artificial.
 
@@ -53,6 +53,10 @@ para detalhar e especificar os seus elementos.
 Para isso, desenvolveu-se uma aplicação \textit{web} dividida em: \textit{front-end}, sendo executado no navegador
 e possibilitando que o usuário modele a rede e \textit{back-end}, executado no servidor, cuidando da lógica do programa
 que foi desenvolvido.
+
+A aplicação desenvolvida caracteriza-se como um MVP, e não apenas um protótipo visual, pois já entrega um \textit{software} funcional 
+completo que resolve o principal problema da pesquisa, pois possui interface interativa, API REST no \textit{back-end}, persistência 
+local em banco de dados, validação das regras de dependência e metadados por domínio, além de importação e exportação em JSON.
 
 \subsection{Ambiente de desenvolvimento}
 
@@ -67,7 +71,7 @@ Jinja2\footnote{https://jinja.palletsprojects.com}.
 
 Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/} integrado ao mapeamento objeto-relacional (\textit{Object Relational Mapping} -- ORM)
 do SQLAlchemy\footnote{https://www.sqlalchemy.org/}. Como o SQLite armazena os 
-dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um protótipo funcional.
+dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um MVP funcional.
 Já a interface do usuário foi feita puramente com HTML5\footnote{https://html.spec.whatwg.org/}, 
 CSS3\footnote{https://www.w3.org/Style/CSS/} e JavaScript\footnote{https://tc39.es/ecma262/}, dispensando \textit{frameworks} externos.
 
@@ -80,40 +84,35 @@ para gerar o pacote instalador.
 
 \subsection{Arquitetura do sistema}
 
-A arquitetura do sistema adota o modelo cliente-servidor monolítico com abordagem híbrida por reunir toda a 
-lógica de negócio em um único servidor que renderiza as páginas HTML via \textit{Server Side Rendering} (SSR) com Jinja2,
-enquanto as operações de criação, edição,
-exclusão e importação/exportação são enviadas pelo navegador à API REST por meio de chamadas assíncronas em JSON (\textit{Fetch API}),
-recarregando a visualização após cada alteração estrutural para manter a sincronia com o banco de dados.
+A arquitetura do sistema segue o modelo cliente-servidor monolítico com uma abordagem híbrida. Toda a lógica de negócio fica 
+reunida em um único servidor, que renderiza as páginas HTML via \textit{Server Side Rendering} (SSR) com Jinja2. Já as operações 
+de criação, edição, exclusão e importação ou exportação são enviadas pelo navegador à API REST por meio de chamadas assíncronas 
+em JSON (\textit{Fetch API}), recarregando a visualização após cada alteração estrutural para manter a tela sincronizada com o banco 
+de dados.
 
-A arquitetura divide-se em três camadas lógicas: 
-
-\begin{enumerate}
-    \item Camada de Apresentação: carrega a estrutura HTML inicial renderizada pelo Jinja2, gerencia o 
-    \textit{Document Object Model} (DOM) através de JavaScript para controlar os modais, faz chamadas assíncronas 
-    via Fetch API e calcula o posicionamento de nós e setas;
-    \item Camada de Aplicação: executa sobre o servidor ASGI Uvicorn\footnote{https://uvicorn.dev/}, processa as regras de negócio,
-    executa validações de dados e verifica restrições de ligação antes de os dados irem para o banco de dados;
-    \item Camada de Persistência: garante a integridade e armazenamento dos diagramas em um arquivo local.
-\end{enumerate}
+O sistema está organizado em três camadas lógicas. Na camada de apresentação, o navegador carrega o HTML inicial renderizado pelo 
+Jinja2 e usa JavaScript para manipular o \textit{Document Object Model} (DOM), controlar os modais, fazer chamadas assíncronas 
+via \textit{Fetch API} e calcular o posicionamento dos nós e das setas. Na camada de aplicação, que executa sobre o servidor ASGI 
+Uvicorn\footnote{https://uvicorn.dev/}, são processadas as regras de negócio, as validações dos dados e a verificação das restrições 
+de ligação antes de qualquer gravação. Por fim, a camada de persistência cuida da integridade e do armazenamento dos diagramas em um 
+arquivo local gerenciado pelo SQLite.
 
 \subsection{Funcionalidades}
 \label{sec:funcionalidades}
 
-Com o objetivo de cobrir todas as necessidades da Rede de Dependência de Benefícios clássica, a literatura permitiu
-mapear os seguintes recursos para o protótipo:
+Com base na literatura sobre a Rede de Dependência de Benefícios clássica, o MVP foi implementado com os recursos necessários para 
+construir e manter a rede de ponta a ponta. O usuário pode criar, visualizar, renomear, duplicar e excluir redes a partir do catálogo, 
+além de adicionar, editar e remover nós e conexões diretamente no editor visual. Os elementos ficam organizados nos cinco domínios da 
+RDB, exibindo tanto campos comuns quanto os metadados específicos de cada domínio definidos na literatura.
 
-\begin{itemize}
-    \item Gerenciamento de redes, nós e ligações: criar, visualizar, renomear, duplicar e excluir redes, além de criar, editar e excluir nós e conexões;
-    \item Divisão por domínio e metadados específicos: organização visual nos cinco domínios da RDB, com campos comuns e específicos conforme a literatura;
-    \item Validação estrutural da rede: permissão apenas das ligações válidas entre domínios e bloqueio de autolaços e conexões duplicadas;
-    \item Portabilidade: exportação e importação completas da rede (nós, metadados e ligações) em formato JSON.
-\end{itemize}
+Para evitar inconsistências durante a modelagem, a ferramenta também faz a validação estrutural da rede, permitindo apenas ligações 
+válidas entre os domínios e bloqueando autolaços ou conexões duplicadas. Por fim, para facilitar o compartilhamento e o armazenamento 
+de versões, o sistema oferece exportação e importação completas da rede em formato JSON, preservando nós, metadados e ligações.
 
 \subsection{Limites da solução}
 \label{sec:limites}
 
-Por ser um protótipo funcional, este \textit{software} não exige autenticação, opera em ambiente local para uso individual e não suporta
+Por se tratar de um MVP funcional, este \textit{software} não exige autenticação, opera em ambiente local para uso individual e não suporta
 edição colaborativa concorrente em tempo real. Em \textit{workshops} presenciais, o seu uso pode ser feito em um projetor,
 com troca de versões via arquivos JSON. Além disso, a validação estrutural de arquivos JSON externos na
 importação e o roteamento mais organizado das arestas ficam delimitados como melhorias futuras.
@@ -173,7 +172,14 @@ SVG (\textit{Scalable Vector Graphics}).
 
 Para garantir que a manipulação de cada nó não sobrecarregue a visualização gráfica, a edição deles é feita clicando em um nó
 e uma janela flutuante é acionada e permite definir seus metadados. A Figura~\ref{fig:tela 2.1} mostra a janela flutuante de 
-edição do nó, permitindo definir as informações específicas do seu domínio. 
+edição do nó, permitindo definir as informações específicas do seu domínio.
+
+Para não sobrecarregar o diagrama visual mantendo a rastreabilidade exigida pela literatura \cite{peppard2007managing,ward2008building}, 
+cada nó armazena campos comuns (\textit{nome}, \textit{descrição} e \textit{status}) e campos específicos conforme o domínio: nós de 
+Benefícios exigem \textit{métrica} e \textit{dono} (\textit{benefit owner}), nós de Mudanças Organizacionais e Facilitadores de Mudanças 
+exigem \textit{dono} (\textit{change owner}) e \textit{prazo}, enquanto Objetivos de Investimento e Facilitadores de TI utilizam apenas 
+os campos básicos.
+
 Procedimento similar é usado para o estabelecimento de ligações entre cartões, em que o usuário seleciona sequencialmente o
 nó de origem e o de destino para o sistema validar se aquela ligação é possível.
 
