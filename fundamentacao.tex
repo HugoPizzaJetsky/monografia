@@ -20,9 +20,9 @@ durante o trabalho dos pesquisadores com um fabricante europeu de papel.
     \\ \small Fonte: Adaptado de \citeonline{peppard2007managing}.
 \end{figure}
 
-A ordem dos domínios é muito importante para garantir que a tecnologia apoie o investimento e se alinhe com os objetivos de negócio 
-\cite{maritz2020implementation}. As setas do diagrama representam a dependência entre os domínios e a alteração de qualquer um deles pode 
-influenciar os outros domínios, ajudando a refletir as mudanças que forem importantes para o objetivo de negócio \cite{maritz2020implementation}.
+A sequência das colunas na rede ajuda a garantir que as escolhas tecnológicas não sejam feitas de forma isolada, mas sempre voltadas para os objetivos
+da empresa \cite{maritz2020implementation}. Já as setas ligam um elemento ao outro para mostrar relações de dependência, de modo que alterar um item 
+permite enxergar quais outras mudanças precisam acontecer para que o benefício seja alcançado \cite{maritz2020implementation}.
 
 \subsection{Objetivos de investimento}
 
@@ -40,13 +40,14 @@ que acontecem através de mudanças na forma de trabalhar \cite{ward1996evaluati
 desses benefícios é o que permite alcançar os objetivos globais de investimento \cite{maritz2020implementation}. Por isso, é 
 importante visualizar, planejar e representar muito bem a realização dos benefícios.
 
-É importante atribuir a cada benefício uma forma de o medir e um responsável por ele, isso aumenta a precisão a respeito do que se pretende
-dizer com aquele benefício e mantém o benefício sob os cuidados de alguém \cite{ward2008building}. Segundo os autores, sem esses dados 
-registrados por trás do desenho do nó, o diagrama perde compromisso prático, pois ninguém responde pela entrega efetiva daquele benefício 
-\cite{ward2008building}. Além disso, os benefícios apoiam diretamente a gestão dos investimentos porque eles fundamentam a aprovação financeira 
-(\textit{business case}) com base em evidências em vez de estimativas superficiais, permitem priorizar recursos entre diferentes projetos, 
-asseguram o comprometimento dos gestores responsáveis e oferecem uma base objetiva para avaliar, após a entrega, se o investimento 
-realmente gerou o retorno esperado \cite{ward2008building,peppard2007managing}.
+É importante atribuir a cada benefício uma forma de o medir e um responsável por ele, pois isso aumenta a precisão do que se pretende
+entregar e mantém o benefício sob os cuidados de alguém \cite{ward2008building}. Quando não se consegue definir um responsável para um 
+benefício ou mudança, dificilmente ele será perseguido ou executado na prática, devendo ser removido do escopo do 
+projeto \cite{ward2013deliver}. Por isso, registrar esses metadados em cada nó ajuda a evitar que o diagrama fique apenas no papel.
+Além disso, um \textit{business case} estruturado com base nesses benefícios e em evidências apoia diretamente a gestão dos investimentos, 
+pois fundamenta a aprovação financeira, permite priorizar recursos entre diferentes projetos, assegura o comprometimento dos gestores 
+responsáveis e oferece uma base objetiva para avaliar, após a entrega, se os benefícios esperados foram realmente alcançados 
+\cite{ward2008building, peppard2007managing}.
 
 \subsection{Mudanças organizacionais}
 
@@ -154,7 +155,7 @@ exigidas e a real magnitude dos benefícios \cite{peppard2007managing}.
 \section{Aplicações de Redes de Dependência de Benefícios}
 
 Para demonstrar a aplicabilidade da RDB no planejamento e gestão de investimentos de TI e a sua versatilidade frente a 
-diferentes problemas, são apresentados a seguir três estudos que aplicaram o modelo de RDB clássica: 
+diferentes problemas, são apresentados a seguir três estudos que aplicaram ou adaptaram a RDB: 
 um no contexto de Gestão de Relacionamento com o Cliente (CRM), outro no campo da Transformação Digital e o terceiro voltado à 
 governança de Tecnologia da Informação Paralela (\textit{Shadow IT}).
 
@@ -164,14 +165,14 @@ No contexto da Gestão de Relacionamento com o Cliente, \citeonline{hadad2017ben
 caso da SC Fermit SA, uma pequena e média empresa romena que produz e vende artigos e serviços de mecânica geral. Por causa 
 da crise econômica de 2008, a empresa extinguiu o seu departamento interno de marketing para cortar despesas, fragmentando as 
 tarefas entre funcionários de outras áreas operacionais e enfraquecendo a comunicação com o cliente. Como alguns clientes 
-ficaram e foram essenciais para a sobrevivência da empresa, os pesquisadores buscaram criar uma estratégia de CRM para 
+ficaram e foram essenciais para a sobrevivência da empresa, as autoras buscaram criar uma estratégia de CRM para 
 justificar novos investimentos e restabelecer a comunicação comercial através de uma RDB.
 
-Para identificar e dar mais atenção às variáveis mais importantes para a empresa, os autores fizeram entrevistas semiestruturadas 
-com colaboradores e aplicaram o Processo Analítico Hierárquico (PAH). Após descobrirem as prioridades, a rede foi montada em um 
-banco de dados relacional, ligando os nós através dos seus \textit{ids} como é possível ver na Figura~\ref{fig:rdb_hadad_bd}
-extraída desse artigo. O estudo deixa evidente as limitações de modelos estáticos como esse, 
-formando um rastreamento visual das conexões complexo e pouco intuitivo para os gestores responsáveis pela tomada de decisão. 
+Para identificar e dar mais atenção às variáveis mais importantes para a empresa, as autoras realizaram uma entrevista semiestruturada com um 
+colaborador do departamento de marketing e utilizaram uma priorização obtida por meio do Processo Analítico Hierárquico (AHP) de um estudo anterior 
+delas. Após definirem as prioridades, a rede foi montada em um banco de dados relacional, ligando os nós através dos seus \textit{ids}, como é possível
+ver na Figura~\ref{fig:rdb_hadad_bd} extraída desse artigo. Analisando a tabela da figura, ficam evidentes as limitações de modelos estáticos como esse, 
+pois depender apenas de códigos numéricos torna o rastreamento visual das conexões complexo e pouco intuitivo para os gestores responsáveis pela tomada de decisão.
 
 \begin{figure}[!htb]
     \centering
@@ -212,15 +213,17 @@ entre os nós representando o peso de influência entre eles através da espessu
 
 \subsection{Aplicação em Tecnologia da Informação Paralela (\textit{Shadow IT})}
 
-O fenômeno da Tecnologia Paralela é caracterizado pelo uso de \textit{softwares}, dispositivos e serviços em nuvem, paralelos, pelos 
-colaboradores de uma empresa sem que ela saiba \cite{scalabrin2022benefit}. Os autores se propuseram a analisar e compreender 
-os motivos do \textit{Shadow IT} através do uso da RDB para transformá-la em valor para a organização. 
+O fenômeno da Tecnologia Paralela é caracterizado pelo uso de \textit{softwares}, dispositivos e 
+serviços em nuvem pelos colaboradores de uma empresa sem a aprovação formal do departamento de TI \cite{scalabrin2022benefit}. 
+Os autores se propuseram a analisar e compreender os motivos da TI paralela através do uso da RDB para transformá-la em valor 
+para a organização.
 
-Através do método da \textit{Design Science Research} (DSR) e de entrevistas semiestruturadas com 14 profissionais do setor tecnológico, 
-o estudo montou a rede. Como resultado, a RDB criada mostrou que objetivos estratégicos como inovação, retenção de clientes 
-e ganho de produtividade estavam ligados a benefícios específicos encontrados na TI paralela, mas para realizar esses benefícios,
-mudanças facilitadoras como revisão periódica das políticas corporativas de segurança e criação de programas de treinamento 
-contínuo eram precisas. 
+Através de uma Revisão Sistemática da Literatura, do método da \textit{Design Science Research} (DSR) e de entrevistas 
+semiestruturadas que resultaram em 14 iterações válidas, o estudo montou a rede. Como resultado, a RDB final validada 
+mostrou que objetivos estratégicos como retenção de clientes, melhoria nos prazos de entrega, aumento de receita, vantagem 
+competitiva e práticas ambientais, sociais e de governança (ESG) estavam ligados a benefícios específicos encontrados na TI 
+paralela. Para realizar esses benefícios, mudanças facilitadoras como a criação de novas políticas de dados, revisão da tecnologia 
+atual, definição de novos processos e criação de programas de treinamento eram precisas.
 
 O estudo comprova a utilidade da RDB em alinhar interesses de produtividade dos usuários às demandas da empresa, 
 mas, como pode ser visto na Figura~\ref{fig:rdb_shadow_it}, esse grafo resultou em uma rede extensa e densa, 

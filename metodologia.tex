@@ -77,30 +77,30 @@ para gerar o pacote instalador.
 
 \subsection{Arquitetura do sistema}
 
-A arquitetura do sistema segue o modelo cliente-servidor monolítico com uma abordagem híbrida. Toda a lógica de negócio fica 
+A arquitetura do sistema segue o modelo cliente-servidor monolítico com uma abordagem híbrida. Toda a lógica de negócio está 
 reunida em um único servidor, que renderiza as páginas HTML via \textit{Server Side Rendering} (SSR) com Jinja2. Já as operações 
 de criação, edição, exclusão e importação ou exportação são enviadas pelo navegador à API REST por meio de chamadas assíncronas 
 em JSON (\textit{Fetch API}), recarregando a visualização após cada alteração estrutural para manter a tela sincronizada com o banco 
 de dados.
 
-O sistema está organizado em três camadas lógicas. Na camada de apresentação, o navegador carrega o HTML inicial renderizado pelo 
+O sistema está dividido em três camadas. Na camada de apresentação, o navegador carrega o HTML inicial renderizado pelo 
 Jinja2 e usa JavaScript para manipular o \textit{Document Object Model} (DOM), controlar os modais, fazer chamadas assíncronas 
 via \textit{Fetch API} e calcular o posicionamento dos nós e das setas. Na camada de aplicação, que executa sobre o servidor \textit{Asynchronous Server Gateway Interface} (ASGI) 
 Uvicorn\footnote{https://uvicorn.dev/}, são processadas as regras de negócio, as validações dos dados e a verificação das restrições 
-de ligação antes de qualquer gravação. Por fim, a camada de persistência cuida da integridade e do armazenamento dos diagramas em um 
-arquivo local gerenciado pelo SQLite.
+de ligação antes de qualquer inserção no banco de dados. E a camada de persistência cuida da integridade e do armazenamento dos 
+diagramas em um arquivo local gerenciado pelo SQLite.
 
 \subsection{Funcionalidades}
 \label{sec:funcionalidades}
 
 Com base na literatura sobre a Rede de Dependência de Benefícios clássica, o MVP foi implementado com os recursos necessários para 
-construir e manter a rede. O usuário pode criar, visualizar, duplicar e excluir redes a partir do catálogo, 
-bem como renomeá-las e adicionar, editar e remover nós e conexões diretamente no editor visual. Os elementos ficam organizados nos cinco domínios da 
+construir e manter a rede. O usuário pode criar, visualizar, duplicar e excluir redes a partir do catálogo, além de renomeá-las, adicionar, 
+editar e remover nós e conexões no editor visual. Os elementos ficam organizados nos cinco domínios da 
 RDB, exibindo tanto campos comuns quanto os metadados específicos de cada domínio definidos na literatura ao abrir a janela flutuante
 de cada nó.
 
 Para evitar inconsistências durante a modelagem, a ferramenta também faz a validação estrutural da rede, permitindo apenas ligações 
-válidas entre os domínios e bloqueando autolaços ou conexões duplicadas. Por fim, para facilitar o compartilhamento e o armazenamento 
+válidas entre os domínios e bloqueando autolaços ou conexões duplicadas. E para facilitar o compartilhamento e o armazenamento 
 de versões, o sistema oferece exportação e importação completas da rede em formato JSON, preservando nós, metadados e ligações.
 
 \subsection{Limites da solução}
@@ -166,10 +166,8 @@ SVG (\textit{Scalable Vector Graphics}).
 
 Para garantir que a manipulação de cada nó não sobrecarregue a visualização gráfica, a edição deles é feita clicando em um nó
 e uma janela flutuante é acionada e permite definir seus metadados. A Figura~\ref{fig:tela 2.1} mostra a janela flutuante de 
-edição do nó, permitindo definir as informações específicas do seu domínio.
-
-Para não sobrecarregar o diagrama visual mantendo a rastreabilidade exigida pela literatura \cite{peppard2007managing,ward2008building}, 
-cada nó armazena campos comuns (\textit{nome}, \textit{descrição} e \textit{status}) e campos específicos conforme o domínio: nós de 
+edição do nó, permitindo definir as informações específicas do seu domínio. Cada nó armazena campos comuns 
+(\textit{nome}, \textit{descrição} e \textit{status}) e campos específicos conforme o domínio: nós de 
 Benefícios incluem \textit{métrica} e \textit{dono} (\textit{benefit owner}), nós de Mudanças Organizacionais e Facilitadores de Mudanças 
 incluem \textit{dono} (\textit{change owner}) e \textit{prazo}, enquanto Objetivos de Investimento e Facilitadores de TI utilizam apenas 
 os campos básicos.
