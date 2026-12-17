@@ -70,8 +70,8 @@ organizacional ou outro facilitador que se conecta a ela \cite{peppard2007managi
 Facilitadores de TI são as tecnologias que passarão a fazer parte da empresa, além das considerações sobre essas tecnologias 
 \cite{maritz2020implementation}. Contudo, a tecnologia por si só não possui valor financeiro inerente, gerando apenas custos se não 
 for efetivamente utilizada \cite{peppard2007managing}. Por isso, ela posiciona-se na extremidade esquerda da rede, uma vez que sua 
-função é habilitar os Facilitadores de Mudanças e as Mudanças Organizacionais, os quais geram os Benefícios necessários para atingir 
-os Objetivos de Investimento \cite{peppard2007managing}.
+função é habilitar os facilitadores de mudanças e as mudanças organizacionais, os quais geram os benefícios necessários para atingir 
+os objetivos de investimento \cite{peppard2007managing}.
 
 \subsection{Formas de preencher a Rede de Dependência de Benefícios}
 
@@ -88,11 +88,11 @@ Esses são os investimentos orientados pelos problemas. Depois devem ser encontr
 e as tecnologias que permitem essas mudanças organizacionais, e ao analisar a tecnologia, a empresa deve dar ênfase à tecnologia que já exista,
 a fim de diminuir a incerteza e os gastos com o novo investimento \cite{peppard2007managing}. 
 
-Para os investimentos baseados em problemas já conhecidos, o foco é nos fins, que são os Benefícios e Objetivos de Investimento. 
+Para os investimentos baseados em problemas já conhecidos, o foco é nos fins, que são os benefícios e objetivos de investimento. 
 Na Figura~\ref{fig:redeP} é 
 possível ver a lógica dessa forma de preencher a rede, inicia-se preenchendo os objetivos de investimento e os benefícios que os 
 geram, já que esses domínios são mais conhecidos e em seguida os processos da empresa são analisados para tentar identificar combinações
-de Mudanças Organizacionais, Mudanças Facilitadoras e Facilitadores de TI capazes de gerar esses benefícios. Por fim, são feitas iterações 
+de mudanças organizacionais, facilitadores de mudanças e facilitadores de TI capazes de gerar esses benefícios. Por fim, são feitas iterações 
 sobre essa rede para escolher a combinação de menor custo e menor risco \cite{peppard2007managing}.
 
 \begin{figure}[!htb]
@@ -131,7 +131,7 @@ benefício \cite{peppard2007managing}. Esse passo a passo é mostrado na Figura~
 \end{figure}
 
 Para inovações do segundo tipo, quando uma nova tecnologia oferece potencial para realizar vantagem competitiva, mas os benefícios e 
-objetivos finais ainda não estão claros, o foco é nos meios --- Facilitadores de TI --- e preenche-se a rede da esquerda para a direita 
+objetivos finais ainda não estão claros, o foco é nos meios --- facilitadores de TI --- e preenche-se a rede da esquerda para a direita 
 \cite{peppard2007managing}. 
 
 Partindo da esquerda, é preciso identificar as novas capacidades que a TI pode promover e então identificar as mudanças nas formas de 
@@ -162,7 +162,7 @@ governança de Tecnologia da Informação Paralela (\textit{Shadow IT}).
 
 No contexto da Gestão de Relacionamento com o Cliente, \citeonline{hadad2017benefits} aplicaram a metodologia da RDB no estudo de 
 caso da SC Fermit SA, uma pequena e média empresa romena que produz e vende artigos e serviços de mecânica geral. Por causa 
-da crise econômica de 2008, a empresa reduziu o seu departamento interno de marketing para cortar despesas, fragmentando as 
+da crise econômica de 2008, a empresa extinguiu o seu departamento interno de marketing para cortar despesas, fragmentando as 
 tarefas entre funcionários de outras áreas operacionais e enfraquecendo a comunicação com o cliente. Como alguns clientes 
 ficaram e foram essenciais para a sobrevivência da empresa, os pesquisadores buscaram criar uma estratégia de CRM para 
 justificar novos investimentos e restabelecer a comunicação comercial através de uma RDB.
@@ -237,17 +237,18 @@ evidenciando o desafio prático de desenhar e manter redes grandes com ferrament
 
 \subsection{Dificuldades práticas de desenhar e implementar Redes de Dependência de Benefícios}
 
-Apesar da literatura apoiar a Rede de Dependência de Benefícios como uma ferramenta eficaz para relacionar o investimento de TI 
-aos objetivos almejados pela empresa, a sua concepção apresentou algumas dificuldades. A análise dos estudos empíricos mostra 
-que esses entraves acontecem tanto na representação física com os problemas de dificuldade de iteração, manipulação e 
-visualização de grandes conjuntos de nós da rede como também na sua versão digital, com ambientes de ideação conceitual 
-separados do ambiente em que a rede é desenhada ou armazenada.
+Apesar de a literatura mostrar que a Rede de Dependência de Benefícios é útil para relacionar os investimentos de TI aos 
+objetivos de negócio, a sua construção na prática apresenta dificuldades. Como foi visto nos estudos anteriores, quando a rede 
+cresce, manter e visualizar todas as ligações em tabelas de banco de dados ou diagramas estáticos torna o rastreamento pouco 
+intuitivo para os gestores.
 
-Conforme descrito por \citeonline{peppard2007managing}, a elaboração clássica da rede ocorre em meio a oficinas apoiada por técnicas de 
-\textit{brainstorming} e representada em quadros físicos, com o auxílio de notas autoadesivas. Os pesquisadores \citeonline{jensen2023improving} 
-advertem que essa abordagem impõe restrições expressivas na manipulação dos elementos, destacando a dificuldade para inserir novos nós 
-e redesenhar fluxos, atrasando os ciclos iterativos de refinamento. 
+Tradicionalmente, a RDB é elaborada em \textit{workshops} colaborativos \cite{peppard2007managing}, utilizando técnicas de 
+\textit{brainstorming} com notas autoadesivas e desenho manual das dependências entre os elementos \cite{jensen2023improving}. 
+Os autores \citeonline{jensen2023improving} destacam ainda que a rede não pode ficar parada como um mapa estático feito em uma 
+única oficina, pois precisa ser revisada e retrabalhada continuamente conforme o projeto avança. Na prática, porém, manter esse 
+processo em quadros físicos dificulta a inserção de novos nós, o redesenho das setas e o registro organizado dos metadados de 
+cada elemento.
 
-Esses fatos mostram que as dificuldades práticas da RDB não são provocadas por erros em seus princípios teóricos, mas pela ausência de
-suporte computacional adequado. A persistência em métodos puramente analógicos ou em diagramadores gráficos generalistas e estáticos
-torna a rede pouco eficiente e dificulta a sua utilização como um instrumento interativo de apoio ao longo do ciclo de vida dos projetos.
+Dessa forma, os obstáculos no uso da RDB não vêm de falhas em seus conceitos teóricos, mas da falta de uma ferramenta digital 
+própria para apoiá-la. O uso apenas de métodos manuais ou de diagramas estáticos dificulta a atualização constante da rede e 
+limita o seu uso como apoio ao longo do projeto.

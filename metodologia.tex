@@ -9,7 +9,7 @@ e detalha a arquitetura e o desenvolvimento da solução proposta para o problem
 Este trabalho é uma pesquisa aplicada para resolver o problema prático de 
 construir e manter uma Rede de Dependência de Benefícios através de métodos manuais em quadros físicos.
 A abordagem é qualitativa e quanto aos objetivos é exploratória por investigar como um ambiente digital pode apoiar 
-a construção da RDB dentro do processo de Gestão de Benefícios em TI, e descritiva por detalhar as características 
+a construção da RDB dentro do processo de gestão de benefícios em TI, e descritiva por detalhar as características 
 da ferramenta desenvolvida e o seu comportamento em um cenário de uso.
 
 A pesquisa foi fundamentada em uma revisão bibliográfica e estudo de caso. A revisão bibliográfica reuniu trabalhos 
@@ -65,8 +65,8 @@ Jinja2\footnote{https://jinja.palletsprojects.com}.
 Para persistência dos dados foi usado o banco de dados SQLite\footnote{https://www.sqlite.org/} integrado ao mapeamento objeto-relacional (\textit{Object Relational Mapping} -- ORM)
 do SQLAlchemy\footnote{https://www.sqlalchemy.org/}. Como o SQLite armazena os 
 dados em um arquivo local na máquina do usuário, ele foi escolhido dado que este projeto desenvolve um MVP funcional.
-Já a interface do usuário foi feita puramente com HTML5\footnote{https://html.spec.whatwg.org/}, 
-CSS3\footnote{https://www.w3.org/Style/CSS/} e JavaScript\footnote{https://tc39.es/ecma262/}, dispensando \textit{frameworks} externos.
+Já a interface do usuário foi feita puramente com \textit{HyperText Markup Language} 5 (HTML5)\footnote{https://html.spec.whatwg.org/}, 
+\textit{Cascading Style Sheets} 3 (CSS3)\footnote{https://www.w3.org/Style/CSS/} e JavaScript\footnote{https://tc39.es/ecma262/}, dispensando \textit{frameworks} externos.
 
 A fim de facilitar o uso da ferramenta, a aplicação \textit{web} foi empacotada como um programa instalável para o sistema 
 operacional Windows através da biblioteca Python pywebview\footnote{https://pywebview.flowrl.com/}, encapsulando o motor de 
@@ -94,8 +94,8 @@ arquivo local gerenciado pelo SQLite.
 \label{sec:funcionalidades}
 
 Com base na literatura sobre a Rede de Dependência de Benefícios clássica, o MVP foi implementado com os recursos necessários para 
-construir e manter a rede. O usuário pode criar, visualizar, renomear, duplicar e excluir redes a partir do catálogo, 
-além de adicionar, editar e remover nós e conexões diretamente no editor visual. Os elementos ficam organizados nos cinco domínios da 
+construir e manter a rede. O usuário pode criar, visualizar, duplicar e excluir redes a partir do catálogo, 
+bem como renomeá-las e adicionar, editar e remover nós e conexões diretamente no editor visual. Os elementos ficam organizados nos cinco domínios da 
 RDB, exibindo tanto campos comuns quanto os metadados específicos de cada domínio definidos na literatura ao abrir a janela flutuante
 de cada nó.
 
@@ -127,7 +127,7 @@ uma nova rede em branco ou acessar uma já criada e permite abrir um menu flutua
     \label{fig:tela 1}
     \includegraphics[width=0.95\textwidth]{4.png}    
     \vspace{2mm}
-    \\ \small Fonte: Elaborado pelo Autor.
+    \\ \small Fonte: Elaborado pelo autor.
 \end{figure}
 \FloatBarrier
 
@@ -145,7 +145,7 @@ de novos nós, estabelecimento de conexões entre eles, exclusão, importação 
     \label{fig:tela 2 vazia}
     \includegraphics[width=0.95\textwidth]{5.png}
     \vspace{2mm}
-    \\ \small Fonte: Elaborado pelo Autor.
+    \\ \small Fonte: Elaborado pelo autor.
 \end{figure}
 \FloatBarrier
 
@@ -160,7 +160,7 @@ SVG (\textit{Scalable Vector Graphics}).
     \label{fig:tela 2 preenchida}
     \includegraphics[width=0.95\textwidth]{6.png}
     \vspace{2mm}
-    \\ \small Fonte: Elaborado pelo Autor.
+    \\ \small Fonte: Elaborado pelo autor.
 \end{figure}
 \FloatBarrier
 
@@ -170,8 +170,8 @@ edição do nó, permitindo definir as informações específicas do seu domíni
 
 Para não sobrecarregar o diagrama visual mantendo a rastreabilidade exigida pela literatura \cite{peppard2007managing,ward2008building}, 
 cada nó armazena campos comuns (\textit{nome}, \textit{descrição} e \textit{status}) e campos específicos conforme o domínio: nós de 
-Benefícios exigem \textit{métrica} e \textit{dono} (\textit{benefit owner}), nós de Mudanças Organizacionais e Facilitadores de Mudanças 
-exigem \textit{dono} (\textit{change owner}) e \textit{prazo}, enquanto Objetivos de Investimento e Facilitadores de TI utilizam apenas 
+Benefícios incluem \textit{métrica} e \textit{dono} (\textit{benefit owner}), nós de Mudanças Organizacionais e Facilitadores de Mudanças 
+incluem \textit{dono} (\textit{change owner}) e \textit{prazo}, enquanto Objetivos de Investimento e Facilitadores de TI utilizam apenas 
 os campos básicos.
 
 Procedimento similar é usado para o estabelecimento de ligações entre cartões, em que o usuário seleciona sequencialmente o
@@ -183,7 +183,7 @@ nó de origem e o de destino para o sistema validar se aquela ligação é poss�
     \label{fig:tela 2.1}
     \includegraphics[width=0.95\textwidth]{7.png}
     \vspace{2mm}
-    \\ \small Fonte: Elaborado pelo Autor.
+    \\ \small Fonte: Elaborado pelo autor.
 \end{figure}
 \FloatBarrier
 
