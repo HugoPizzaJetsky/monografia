@@ -6,43 +6,35 @@ e detalha a arquitetura e o desenvolvimento da solução proposta para o problem
 
 \section{Caracterização da pesquisa}
 
-Este trabalho é um estudo aplicado, pois busca produzir conhecimento para resolver um problema prático: a dificuldade de 
-construir e manter uma Rede de Dependência de Benefícios através de métodos manuais em quadros físicos \cite{jensen2023improving}.
-A abordagem utilizada é mista, exploratória-descritiva. É exploratória porque procura aprofundar os conhecimentos sobre a 
-RDB dentro do processo de Gestão de Benefícios em TI e investigar como um ambiente digital pode apoiar a construção da rede, 
-e é descritiva porque registra e descreve as características da ferramenta desenvolvida e o seu comportamento quando ela é 
-aplicada em um cenário de uso.
+Este trabalho é uma pesquisa aplicada para resolver o problema prático de 
+construir e manter uma Rede de Dependência de Benefícios através de métodos manuais em quadros físicos.
+A abordagem é qualitativa e quanto aos objetivos é exploratória por investigar como um ambiente digital pode apoiar 
+a construção da RDB dentro do processo de Gestão de Benefícios em TI, e descritiva por detalhar as características 
+da ferramenta desenvolvida e o seu comportamento em um cenário de uso.
 
-A pesquisa foi fundamentada em uma revisão bibliográfica e na realização de um estudo de caso. A revisão bibliográfica utilizou 
-estudos primários para a compreensão dos princípios de gestão de benefícios e da RDB \cite{ward1996evaluation, peppard2007managing, ward2008building}, 
-bem como estudos secundários sobre o uso da RDB em contextos diversos \cite{hadad2017benefits, sathananthan2020digital, scalabrin2022benefit, jensen2023improving},
-que foram apresentados no Capítulo~\ref{cap:fundamentacao}. Já o estudo de caso consistiu na aplicação da ferramenta desenvolvida em um cenário da área de 
-desenvolvimento de \textit{software}, servindo de base para a validação e para o relato técnico apresentados no Capítulo~\ref{cap:estudo}.
+A pesquisa foi fundamentada em uma revisão bibliográfica e estudo de caso. A revisão bibliográfica reuniu trabalhos 
+fundamentais sobre gestão de benefícios e RDB \cite{ward1996evaluation, peppard2007managing, ward2008building, ward2013deliver},
+bem como estudos empíricos sobre a aplicação e as dificuldades práticas da rede em contextos diversos 
+\cite{hadad2017benefits, sathananthan2020digital, scalabrin2022benefit, jensen2023improving}, apresentados no 
+Capítulo~\ref{cap:fundamentacao}. Já o estudo de caso consistiu na aplicação da ferramenta desenvolvida em um cenário simulado 
+de desenvolvimento de \textit{software}, servindo de base para a verificação funcional e para o relato técnico do Capítulo~\ref{cap:estudo}.
 
 \section{Etapas da pesquisa}
 
-Para alcançar os objetivos propostos, o trabalho foi conduzido através das seguintes etapas:
+O trabalho começou com o levantamento e a leitura da literatura sobre gestão de benefícios e RDB, que serviram de base para definir os 
+domínios da rede, os metadados de cada nó e as regras de ligação da ferramenta. A partir dessa base teórica, passou-se ao desenvolvimento 
+do MVP, envolvendo a definição do escopo funcional e das regras de validação (Seções~\ref{sec:funcionalidades} e~\ref{sec:regras}), a 
+escolha das tecnologias, o projeto da arquitetura, a implementação da aplicação e o empacotamento para execução local.
 
-\begin{enumerate}
-    \item Pesquisa Bibliográfica: levantamento e leitura dos trabalhos sobre gestão de benefícios e RDB, que serviram de base para 
-    definir os domínios da rede, os metadados de cada nó e as regras de ligação implementadas no MVP;
-    \item Engenharia de Software: o desenvolvimento da ferramenta obedeceu às etapas da engenharia de \textit{software}, desde o 
-    levantamento dos requisitos, passando pelo projeto da arquitetura, a sua implementação iterativa e os testes de \textit{software}. 
-    Os requisitos foram extraídos da literatura e organizados nas funcionalidades descritas na Seção~\ref{sec:funcionalidades}. A cada ciclo 
-    de implementação, as funcionalidades novas eram testadas manualmente sobre recortes do problema do estudo de caso antes de passar 
-    para o próximo ciclo;
-    \item Estudo de Caso: definição e caracterização de um cenário de implantação de Integração Contínua e Testes Automatizados em uma 
-    equipe de desenvolvimento de \textit{software} e a modelagem completa da sua RDB no MVP;
-    \item Validação e Relato: verificação funcional da ferramenta sobre o cenário modelado, conferindo os metadados de cada domínio, as 
-    regras de ligação entre os domínios e a exportação e importação em JSON, com o registro das facilidades e das limitações observadas 
-    em forma de relato técnico;
-    \item Compilação e finalização: reunião dos resultados e dos relatos técnicos nesta monografia.
-\end{enumerate}
+Com o MVP pronto, foi definido e caracterizado um cenário simulado de implantação de Integração Contínua e Testes Automatizados em 
+uma equipe de desenvolvimento de \textit{software}, no qual a RDB foi modelada por completo. Em seguida, realizou-se a verificação 
+funcional da ferramenta sobre esse cenário, conferindo os metadados por domínio, o bloqueio de ligações inválidas e a exportação e 
+importação em \textit{JavaScript Object Notation} (JSON), registrando as facilidades e limitações observadas em forma de relato técnico.
 
-As seções seguintes descrevem o resultado da etapa de Engenharia de Software, ou seja, a solução que foi proposta, a sua arquitetura,
-o desenho da aplicação e as regras implementadas. Durante a implementação e o refinamento do código-fonte do MVP, bem como na 
-revisão e formatação do texto em LaTeX, utilizou-se como ferramenta de apoio a Inteligência Artificial Generativa Google Antigravity 
-(modelo Gemini), com revisão integral do autor, conforme detalhado na Declaração de Uso de Inteligência Artificial.
+As seções seguintes descrevem a solução proposta, sua arquitetura, o desenho da aplicação e as regras implementadas. Durante a 
+implementação e o refinamento do código-fonte do MVP, bem como na revisão e formatação do texto em LaTeX, utilizou-se como apoio 
+a Inteligência Artificial Generativa Google Antigravity (modelo Gemini), com revisão integral do autor, conforme detalhado na 
+Declaração de Uso de Inteligência Artificial.
 
 \section{Solução proposta}
 
@@ -55,7 +47,8 @@ e possibilitando que o usuário modele a rede e \textit{back-end}, executado no 
 que foi desenvolvido.
 
 A aplicação desenvolvida caracteriza-se como um MVP, e não apenas um protótipo visual, pois já entrega um \textit{software} funcional 
-completo que resolve o principal problema da pesquisa, pois possui interface interativa, API REST no \textit{back-end}, persistência 
+completo que resolve o principal problema da pesquisa, pois possui interface interativa, 
+\textit{Application Programming Interface} (API) \textit{Representational State Transfer} (REST) no \textit{back-end}, persistência 
 local em banco de dados, validação das regras de dependência e metadados por domínio, além de importação e exportação em JSON.
 
 \subsection{Ambiente de desenvolvimento}
@@ -64,7 +57,7 @@ O sistema foi projetado para ser executado localmente na máquina do usuário, f
 aplicação.
 
 A linguagem base utilizada no servidor foi Python\footnote{https://www.python.org/} em conjunto com o \textit{framework} 
-\textit{web} FastAPI\footnote{https://fastapi.tiangolo.com/}, responsável pelo roteamento das requisições HTTP e pela disponibilização
+\textit{web} FastAPI\footnote{https://fastapi.tiangolo.com/}, responsável pelo roteamento das requisições \textit{Hypertext Transfer Protocol} (HTTP) e pela disponibilização
 da API REST. Sua escolha foi motivada pela simplicidade na definição de rotas, pela validação automática de dados por meio do
 Pydantic\footnote{https://pydantic.dev/} e pela integração nativa com o motor de \textit{templates}
 Jinja2\footnote{https://jinja.palletsprojects.com}.
@@ -92,7 +85,7 @@ de dados.
 
 O sistema está organizado em três camadas lógicas. Na camada de apresentação, o navegador carrega o HTML inicial renderizado pelo 
 Jinja2 e usa JavaScript para manipular o \textit{Document Object Model} (DOM), controlar os modais, fazer chamadas assíncronas 
-via \textit{Fetch API} e calcular o posicionamento dos nós e das setas. Na camada de aplicação, que executa sobre o servidor ASGI 
+via \textit{Fetch API} e calcular o posicionamento dos nós e das setas. Na camada de aplicação, que executa sobre o servidor \textit{Asynchronous Server Gateway Interface} (ASGI) 
 Uvicorn\footnote{https://uvicorn.dev/}, são processadas as regras de negócio, as validações dos dados e a verificação das restrições 
 de ligação antes de qualquer gravação. Por fim, a camada de persistência cuida da integridade e do armazenamento dos diagramas em um 
 arquivo local gerenciado pelo SQLite.
@@ -101,9 +94,10 @@ arquivo local gerenciado pelo SQLite.
 \label{sec:funcionalidades}
 
 Com base na literatura sobre a Rede de Dependência de Benefícios clássica, o MVP foi implementado com os recursos necessários para 
-construir e manter a rede de ponta a ponta. O usuário pode criar, visualizar, renomear, duplicar e excluir redes a partir do catálogo, 
+construir e manter a rede. O usuário pode criar, visualizar, renomear, duplicar e excluir redes a partir do catálogo, 
 além de adicionar, editar e remover nós e conexões diretamente no editor visual. Os elementos ficam organizados nos cinco domínios da 
-RDB, exibindo tanto campos comuns quanto os metadados específicos de cada domínio definidos na literatura.
+RDB, exibindo tanto campos comuns quanto os metadados específicos de cada domínio definidos na literatura ao abrir a janela flutuante
+de cada nó.
 
 Para evitar inconsistências durante a modelagem, a ferramenta também faz a validação estrutural da rede, permitindo apenas ligações 
 válidas entre os domínios e bloqueando autolaços ou conexões duplicadas. Por fim, para facilitar o compartilhamento e o armazenamento 

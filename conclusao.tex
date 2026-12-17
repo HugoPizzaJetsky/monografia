@@ -6,7 +6,8 @@ os investimentos de TI aos objetivos de negócio \cite{peppard2007managing}, cos
 quadros físicos, o que dificulta a iteração sobre os seus elementos e o registro da especificação de cada nó \cite{jensen2023improving}. 
 
 O objetivo geral deste trabalho era desenvolver um ambiente visual digital próprio para gerenciamento dos 
-benefícios em iniciativas de mudança, utilizando o conceito de RDB. Esse objetivo foi alcançado com o desenvolvimento do MVP \textit{RDB Digital}, fundamentado nos 
+benefícios em iniciativas de mudança, utilizando o conceito de RDB. Esse objetivo foi alcançado com o desenvolvimento do MVP \textit{RDB Digital}, 
+fundamentado nos 
 conceitos apresentados no Capítulo~\ref{cap:fundamentacao} e com a arquitetura descrita no Capítulo~\ref{cap:metodologia}, e com a 
 sua aplicação no 
 estudo de caso de implantação de CI/CD apresentado no Capítulo~\ref{cap:estudo}, no qual a ferramenta se mostrou viável para 
@@ -16,7 +17,7 @@ Como contribuição técnica, este trabalho entrega um MVP funcional que reúne,
 RDB e a especificação dos seus elementos, com a validação das ligações entre domínios feita tanto no \textit{front-end} quanto no 
 \textit{back-end}, a filtragem dos metadados de acordo com o domínio de cada nó e a exportação e importação das redes em JSON, 
 incluindo o remapeamento dos identificadores dos nós. Como contribuição acadêmica, o trabalho mostra como os conceitos da RDB descritos 
-na literatura \cite{peppard2007managing, ward2008building, ward2013deliver} podem ser transformados em requisitos e regras de 
+na literatura \cite{peppard2007managing, ward2008building, ward2013deliver} podem ser transformados em funcionalidades e regras de 
 \textit{software}, e apresenta um exemplo de aplicação da RDB na área de desenvolvimento de \textit{software}, que pode servir como 
 material de apoio para quem deseja entender e aplicar a gestão de benefícios em projetos dessa área.
 
@@ -24,7 +25,7 @@ Por fim, espera-se que este trabalho contribua para tornar a gestão de benefíc
 desenvolvimento de \textit{software}, ajudando a mostrar que um investimento em tecnologia só gera benefícios quando ele está 
 ligado às mudanças na forma de trabalhar das pessoas e aos objetivos que a organização deseja alcançar.
 
-\section{Trabalhos Futuros}
+\section{Trabalhos futuros}
 
 Em próximas versões da RDB Digital, é possível evoluir o MVP para permitir o trabalho colaborativo em tempo real entre 
 múltiplos usuários com controle de acesso e sincronização em servidor remoto, além de aprimorar a manipulação visual e o roteamento 
@@ -33,5 +34,5 @@ em diagramas extensos.
 
 Também é possível implementar uma validação estrutural rigorosa no processo de importação de arquivos JSON, garantindo que todas as regras 
 de domínio e integridade de identificadores sejam verificadas antes da persistência no banco de dados. Outras melhorias incluem a padronização 
-dos campos de metadados (como seletores fixos para \textit{status} e calendário para prazos) e a exportação da rede em 
+dos campos de metadados como seletores fixos para \textit{status} e calendário para prazos, e a exportação da rede em 
 formatos gráficos (como PNG, SVG ou PDF) para facilitar a inclusão em relatórios gerenciais.

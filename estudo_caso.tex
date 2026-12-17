@@ -1,16 +1,15 @@
 \chapter{Estudo de Caso, Validação e Discussão}
 \label{cap:estudo}
 
-Este capítulo mostra o estudo de caso usado para testar a ferramenta na prática, explicando o cenário escolhido, como a Rede de 
-Dependência de Benefícios foi montada no MVP e o que foi observado durante a validação. O cenário de aplicação utilizado 
-foi estruturado com apoio da ferramenta de Inteligência Artificial Generativa Google Antigravity (modelo Gemini), sendo revisado e 
-ajustado para a área de desenvolvimento de \textit{software}. Não foram realizadas entrevistas ou testes com usuários externos,
-devido à restrição
-de tempo, que inviabilizou encontrar alguma organização real ou recrutar participantes no prazo disponível. Os testes e 
-a verificação funcional no MVP foram conduzidos pelo próprio autor, e os resultados discutem o funcionamento do \textit{software} 
-e as facilidades e limitações encontradas no uso.
+Este capítulo apresenta o estudo de caso usado para verificar a ferramenta em uso, explicando o cenário escolhido, 
+como a Rede de Dependência de Benefícios foi montada no MVP e o que foi observado durante a verificação. Devido à 
+restrição de tempo, que inviabilizou encontrar uma organização real ou recrutar participantes no prazo disponível, não 
+foram realizadas entrevistas nem testes com usuários externos. Por isso, optou-se por um cenário simulado na área de 
+desenvolvimento de \textit{software}, estruturado com apoio da ferramenta de Inteligência Artificial Generativa Google 
+Antigravity (modelo Gemini) e revisado pelo autor. Os testes e a verificação funcional no MVP foram conduzidos pelo próprio 
+autor, e os resultados discutem o funcionamento do \textit{software} e as facilidades e limitações observadas no uso.
 
-\section{Caracterização do Cenário de Estudo}
+\section{Caracterização do cenário de estudo}
 \label{sec:cenario}
 
 O cenário escolhido representa uma equipe pequena de desenvolvimento de \textit{software}, formada por um gerente de projeto, um 
@@ -26,7 +25,7 @@ problema se os desenvolvedores continuarem sem escrever testes ou juntando o có
 ela obriga a ligar as tecnologias escolhidas às mudanças de trabalho necessárias, aos benefícios com métricas e aos objetivos do 
 investimento \cite{peppard2007managing, ward2008building}, envolvendo os cinco domínios da rede.
 
-\section{Modelagem, Execução e Validação da Rede no MVP}
+\section{Modelagem, execução e validação da rede no MVP}
 \label{sec:modelagem}
 
 A rede foi montada no MVP desenvolvido, da direita para a esquerda, começando pelos objetivos de investimento até chegar nos 
@@ -58,28 +57,28 @@ Todos os 18 nós estão resumidos na Tabela~\ref{tab:nos estudo}.
     \label{tab:nos estudo}
     \footnotesize
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{|p{0.8cm}|p{4.6cm}|p{2.6cm}|p{3.2cm}|p{1.7cm}|}
+    \begin{tabular}{p{0.8cm}|p{4.6cm}|p{2.6cm}|p{3.2cm}|p{1.7cm}}
         \hline
         \textbf{Cód.} & \textbf{Nome do nó} & \textbf{Dono} & \textbf{Métrica / Prazo} & \textbf{Status} \\ \hline
-        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Objetivos de Investimento}} \\ \hline
+        \multicolumn{5}{l}{\cellcolor{gray!20}\textbf{Objetivos de Investimento}} \\ \hline
         OI1 & Reduzir falhas em produção & -- & -- & Em andamento \\ \hline
         OI2 & Acelerar a entrega de novas versões & -- & -- & Em andamento \\ \hline
-        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Benefícios}} \\ \hline
+        \multicolumn{5}{l}{\cellcolor{gray!20}\textbf{Benefícios}} \\ \hline
         B1 & Menos defeitos relatados pelos clientes & Líder técnico & Nº de defeitos por mês & Planejado \\ \hline
         B2 & Menor tempo entre \textit{commit} e publicação & Gerente de projeto & Tempo médio (dias) & Planejado \\ \hline
         B3 & Menos retrabalho na integração & Líder técnico & Horas com conflitos/\textit{sprint} & Planejado \\ \hline
         B4 & Detecção antecipada de erros & Analista de qualidade & \% de falhas pré-revisão & Planejado \\ \hline
-        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Mudanças Organizacionais}} \\ \hline
+        \multicolumn{5}{l}{\cellcolor{gray!20}\textbf{Mudanças Organizacionais}} \\ \hline
         MO1 & Integrar código no ramo principal todo dia & Líder técnico & 04/2027 & Planejado \\ \hline
-        MO2 & Aceitar \textit{PRs} só com o \textit{pipeline} aprovado & Líder técnico & 03/2027 & Planejado \\ \hline
+        MO2 & Aceitar \textit{pull requests} (PRs) só com o \textit{pipeline} aprovado & Líder técnico & 03/2027 & Planejado \\ \hline
         MO3 & Escrever testes com cada funcionalidade & Equipe de dev. & 04/2027 & Planejado \\ \hline
         MO4 & Publicar versões pelo \textit{pipeline} & Analista de infra. & 05/2027 & Planejado \\ \hline
-        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Facilitadores de Mudanças}} \\ \hline
+        \multicolumn{5}{l}{\cellcolor{gray!20}\textbf{Facilitadores de Mudanças}} \\ \hline
         FM1 & Treinamento em testes automatizados & Líder técnico & 02/2027 & Em andamento \\ \hline
         FM2 & Definir padrão de ramificação & Líder técnico & 01/2027 & Concluído \\ \hline
         FM3 & Definir critérios de aceite de \textit{pull request} & Gerente de projeto & 02/2027 & Em andamento \\ \hline
         FM4 & Criar testes para módulos críticos & Analista de qualidade & 03/2027 & Planejado \\ \hline
-        \multicolumn{5}{|l|}{\cellcolor{gray!20}\textbf{Facilitadores de TI}} \\ \hline
+        \multicolumn{5}{l}{\cellcolor{gray!20}\textbf{Facilitadores de TI}} \\ \hline
         TI1 & Servidor de integração contínua & -- & -- & Em andamento \\ \hline
         TI2 & \textit{Framework} de testes automatizados & -- & -- & Concluído \\ \hline
         TI3 & Ambiente de homologação em contêineres & -- & -- & Planejado \\ \hline
@@ -101,7 +100,7 @@ também foram barradas sem duplicar setas. A rede final montada no editor aparec
     \caption{Ligações criadas na RDB do estudo de caso.}
     \label{tab:ligacoes estudo}
     \small
-    \begin{tabular}{|p{4.6cm}|p{9.2cm}|}
+    \begin{tabular}{p{4.6cm}|p{9.2cm}}
         \hline
         \textbf{Tipo de ligação} & \textbf{Ligações criadas (origem $\rightarrow$ destino)} \\ \hline
         TI $\rightarrow$ TI & TI3 $\rightarrow$ TI1 \\ \hline
@@ -120,16 +119,6 @@ também foram barradas sem duplicar setas. A rede final montada no editor aparec
 
 \begin{figure}[!htb]
     \centering
-    \caption{Aviso exibido ao tentar criar uma ligação não permitida entre domínios.}
-    \label{fig:estudo invalida}
-    \includegraphics[width=0.95\textwidth]{9.png}
-    \vspace{2mm}
-    \\ \small Fonte: Elaborado pelo Autor.
-\end{figure}
-\FloatBarrier
-
-\begin{figure}[!htb]
-    \centering
     \caption{RDB completa do cenário de implantação de CI/CD no editor.}
     \label{fig:estudo rede completa}
     \includegraphics[width=\textwidth]{10.png}
@@ -143,7 +132,7 @@ gerado e a rede importada no sistema, viu-se que ela voltou com o mesmo nome, os
 ligações, mesmo ganhando novos identificadores no banco de dados. Também foi testada a duplicação pelo catálogo e a exclusão de um nó 
 da cópia, que apagou o nó e suas ligações sem mexer na rede original.
 
-\section{Relato Técnico e Discussão dos Resultados}
+\section{Relato técnico e discussão dos resultados}
 \label{sec:discussao}
 
 Na comparação com os métodos manuais em quadros brancos e notas adesivas descritos por \citeonline{peppard2007managing} e 
@@ -158,5 +147,6 @@ e testar mudanças sem estragar o diagrama original.
 Ao mesmo tempo, o teste prático deixou visíveis as limitações da versão atual do MVP. Como ele funciona de forma local, em um 
 banco SQLite e para um único usuário, não há edição colaborativa em tempo real nem controle de acesso. Em um \textit{workshop} com a equipe 
 inteira, seria preciso usar o sistema em um projetor com uma pessoa operando ou ficar trocando arquivos JSON, o que pode gerar versões 
-diferentes difíceis de juntar. Por fim, como não houve testes com outros usuários, a validação confirma o funcionamento 
-técnico da ferramenta no cenário, mas ainda não mede a experiência de equipes reais, devido às restrições de tempo do trabalho.
+diferentes difíceis de juntar. Por fim, como a verificação foi conduzida apenas pelo autor, sem testes com usuários externos 
+devido às restrições de tempo do trabalho, os resultados confirmam o funcionamento técnico da ferramenta no cenário simulado, 
+mas ainda não avaliam a experiência de uso por equipes reais.
